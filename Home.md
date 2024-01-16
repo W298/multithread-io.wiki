@@ -28,7 +28,7 @@ ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간�
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ed9c99d7-9a7f-4401-a7df-8522dd86d570)
 
 위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.  
-하지만 아무리 ReadFile Call 이 빨라졌다고 해도, 디스크는 한번에 하나만 읽을 수 있기 때문에  
+하지만 아무리 ReadFile Call 이 빨라졌다고 해도, 디스크는 순차적으로 작업을 처리하기 때문에
 Disk Queue 에 쌓인 데이터가 있는 이상, 얼마나 빠르게 ReadFile Call 이 완료되든 간에 의미가 없는 것이다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9397ad9-7401-4254-80f1-117943bcbe66)
