@@ -23,17 +23,22 @@ ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간�
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f7832d51-5afe-47c5-9832-ebfa460afd1c)
 
-10000깨 Bunch / 1쓰레드 (9377.556801 ms)
+10000개 Bunch / 1쓰레드 (9377.556801 ms)
 
 쓰레드 1개로 하는 것이 모든 테스트에서 16쓰레드로 하는 것보다 더 좋은 결과가 나왔다!
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/fb568cdf-67fd-4a5f-bbb0-aa17b5e6979e)
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ed07361f-6c37-4e37-9334-f47cb6444375)
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/358d0334-f60d-4c0e-bf5b-bac576710eea)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/4df08165-e689-4616-a6bf-f1d3259b0915)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/de57947d-8128-4240-8a07-c29dcb7159eb)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ed9c99d7-9a7f-4401-a7df-8522dd86d570)
 
 위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.  
 하지만 아무리 ReadFile Call 이 빨라졌다고 해도, 디스크는 한번에 하나만 읽을 수 있기 때문에  
 Disk Queue 에 쌓인 데이터가 있는 이상, 얼마나 빠르게 ReadFile Call 이 완료되든 간에 의미가 없는 것이다.
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9397ad9-7401-4254-80f1-117943bcbe66)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/6bbe9c45-10bf-4fee-a1ac-64fdb77166c9)
+
+위처럼 결국 마지막 파일이 처리되기 시작하는 시간이 같다. 1개 쓰레드로 처리할 경우 작업 간에 텀이 별로 없고, 4개 스레드로 처리할 경우 작업 간에 텀이 상대적으로 긴 차이다.
 
 만일 파일을 읽는 데에 걸리는 시간이 ReadFile Call 처리 속도보다 빠를 경우, Disk 가 놀게 될 것이다.  
 하지만 대개 ReadFile Call 은 0.3ms 전후로 처리된다.
