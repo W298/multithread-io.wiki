@@ -1,3 +1,10 @@
+```
+File distribution: EXP
+File size: 1024 ~ 4194304, Mean(524288)
+File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.390625 ms)
+Total file size: 4999.639139 MiB
+```
+
 ![1](https://github.com/W298/MultithreadIOSimulator/assets/25034289/187ea86e-eb79-4e25-8c22-37c28ab34c37)
 ![2](https://github.com/W298/MultithreadIOSimulator/assets/25034289/8f92b6ef-064b-4371-ada2-76dc7e96f101)
 *10000개 Bunch / 16쓰레드 (9382.308006 ms)*
