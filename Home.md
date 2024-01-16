@@ -15,7 +15,7 @@ ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간�
 
 10000개 Bunch / 4쓰레드 (9377.736092 ms)
 
-쓰레드의 4개로 줄여 보았다. context switch overhead 가 줄어들기 때문에 비슷하거나 약간 더 빨라진 것을 확인할 수 있다.
+쓰레드를 4개로 줄여 보았다. context switch overhead 가 줄어들기 때문에 비슷하거나 약간 더 빨라진 것을 확인할 수 있다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/58985dac-b3a9-4048-a709-6a8b5fb60f88)
 
@@ -25,8 +25,13 @@ ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간�
 
 10000깨 Bunch / 1쓰레드 (9377.556801 ms)
 
+쓰레드 1개로 하는 것이 모든 테스트에서 16쓰레드로 하는 것보다 더 좋은 결과가 나왔다!
+
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/fb568cdf-67fd-4a5f-bbb0-aa17b5e6979e)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ed07361f-6c37-4e37-9334-f47cb6444375)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/358d0334-f60d-4c0e-bf5b-bac576710eea)
 
-위처럼 실제로 ReadFile Call 작업시간이 늘어졌다.
+위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.  
+하지만 아무리 ReadFile Call 이 빨라졌다고 해도, 디스크는 한번에 하나만 읽을 수 있기 때문에  
+Queue 에 쌓인 데이터가 있는 이상 얼마나 빠르게 ReadFile Call 이 완료되든간에 의미가 없는 것이다.
 
