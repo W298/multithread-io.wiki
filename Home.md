@@ -147,7 +147,13 @@ Total file size: 33.332114 MiB
 결국 2배 더 많이 Read Call Task 를 처리할 수 있었으나, 이에 소요되는 시간이 1.2177ms 로 이전보다 (0.6461ms) 2배가 되면서  
 성능 향상이 이루어지지 못한 것이다.
 
-그러면 최적의 Read Call 쓰레드를 구성하고, 나머지는 Compute 시키면 되지 않을까?
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/dbfeec36-4d9d-409e-9de0-1f09a58a7afe)
+
+*10000개 Bunch / 24쓰레드*
+
+실제로 24쓰레드로 다시 테스트해 보았는데, 이때 Read Call Task 처리하는 데 걸리는 시간이 0.8136ms 로 중간에 위치했다.
+
+그러면 Read Call Time 을 최소화하면서도 Waiting 시간이 거의 없는 쓰레드 개수는 몇개일까?
 
 #### Summary
 
