@@ -136,6 +136,16 @@ Total file size: 33.332114 MiB
 그 이유를 분석해 보았더니, 뒤의 Compute 부분은 확실히 쓰레드가 많아서 빠르게 처리되었지만,  
 앞의 ReadFile Call 이 완료되는 시간은 비슷하거나 오히려 더 느려졌다.
 
+그 이유는 커널이 단위 시간 당 처리할 수 있는 Operation 에 한계가 있어, 아무리 빠르게 많이 CreateFile / ReadFile 을 해도  
+결국 Waiting 을 하기 때문에 성능 향상이 이루어지지 못한 것 같다.
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/a5d92bdf-31f4-49bd-b978-90dad5ba12e8)
+*10000개 Bunch / 32쓰레드*
+
+실제로 위를 보면 쓰레드에 보라색으로 칠해진 곳에서 Waiting 을 하고 있다. CreateFile 을 바로 처리하지 못하고 기다리고 있는 것이다.  
+결국 2배 더 많이 Read Call Task 를 처리할 수 있었으나, 이에 소요되는 시간이 1.2177ms 로 이전보다 (0.6461ms) 2배가 되면서  
+성능 향상이 이루어지지 못한 것이다.
+
 #### Summary
 
 만일 (디스크가 파일을 Read 하는 데 걸리는 시간) < (CPU 가 ReadFile Call 처리하는 데 걸리는 시간)  
