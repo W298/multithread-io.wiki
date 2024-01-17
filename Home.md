@@ -108,14 +108,19 @@ ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간�
 
 SSD는 꽤 빠르나 파일 크기가 커서 생기는 현상이라고 볼 수 있다.
 
-#### Small File Size
+#### Small File Size (SSD)
 
 파일 사이즈를 상당히 작게 잡았더니 CPU가 바쁘게 일하고 디스크가 노는 문제가 발생하였다.  
 이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 Queue 가 계속 비어 이런 문제가 발생하였다.
 
 #### Summary
 
-만일 파일을 읽는 데에 걸리는 시간이 ReadFile Call 처리 속도보다 빠를 경우, Disk 가 놀게 될 것이다.  
+만일 (디스크가 파일을 Read 하는 데 걸리는 시간) < (CPU 가 ReadFile Call 처리하는 데 걸리는 시간)  
+일 경우 Disk Queue 가 비어있는 순간이 많아져 Disk 가 놀고, CPU 만 바쁘게 일할 것이다.
+
+반대로 (디스크가 파일을 Read 하는 데 걸리는 시간) > (CPU 가 ReadFile Call 처리하는 데 걸리는 시간)  
+일 경우 
+
 이 경우 쓰레드를 추가하여 ReadFile Call 을 좀 더 빠르게 처리해주면 Optimal 한 값을 구할 수 있을 것이다.
 
 이러한 효과는 파일 크기가 클수록, 디스크 읽기 속도가 느릴수록 더 잘 드러나게 된다.  
