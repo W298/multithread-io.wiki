@@ -1,4 +1,4 @@
-### ETC
+## ETC
 
 NCQ (Native Command Queuing)
 
@@ -30,7 +30,7 @@ Overlapped IO (HDD)
 
 ---
 
-### Overlapped IO
+## Overlapped IO
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43)    
 *512MB 40개, 20GiB (전체 Read 38461ms)*
@@ -52,7 +52,7 @@ Overlapped IO (HDD)
 Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 시간을 이용하여 읽기 속도를 계산해 보면,  
 20 * 1024 MiB / 38.461s = 532 MiB/s 로 현재 SSD 최대 속도와 근접한 모습을 보인다.
 
-### Read Call Task and then Computation
+## Read Call Task and then Computation
 
 디스크를 최대한으로 사용하기 위해서는 어떻게 해야 할까?  
 ReadFile Call 이 디스크가 읽는 속도보다 느린 간격으로 들어와 디스크가 놀지 않게끔 빠르게 보내주어야 한다. 항상 디스크 큐가 채워져 있어야 한다는 것이다.
@@ -64,7 +64,7 @@ ReadFile Call을 빠르게 보내기 위해서는 Thread 개수를 늘리면 되
 
 결과는 파일의 사이즈에 따라서 상이하게 나뉜다.
 
-#### Large File Size (SSD)
+### Large File Size (SSD)
 
 ```
 File distribution: EXP
@@ -153,7 +153,7 @@ Total file size: 33.332114 MiB
 결국 2배 더 많이 Read Call Task 를 처리할 수 있었으나, 이에 소요되는 시간이 1.2177ms 로 이전보다 (0.6461ms) 2배가 되면서  
 성능 향상이 이루어지지 못한 것이다.
 
-### Thread Role (Small File Size)
+## Thread Role (Small File Size)
 
 결국 Read Call Task 를 빠르게 처리하는 데에는 한계에 부딪혔다. 그러면 결국 남은 것은 Compute Time 이다.  
 파일 사이즈가 큰 경우 Compute Time 이 큰 의미를 갖지는 못했으나, 파일 사이즈가 현재 상당히 작고 많기 때문에 Compute Time 이 중요하게 작용한다.
@@ -186,7 +186,7 @@ Total file size: 33.332114 MiB
 여러번 테스트를 진행해 보았는데, 12/12 가 가장 좋은 결과를 보였다.  
 이는 파일 구조, 사이즈, Compute Time 에 따라서 다른 결과를 보여줄 것이다.
 
-### Summary
+## Summary
 
 만일 (디스크가 파일을 Read 하는 데 걸리는 시간) < (CPU 가 ReadFile Call 처리하는 데 걸리는 시간)  
 일 경우 Disk Queue 가 비어있는 순간이 많아져 Disk 가 놀고, CPU 만 바쁘게 일할 것이다.
