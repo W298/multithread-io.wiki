@@ -83,11 +83,12 @@ Total file size: 4999.639139 MiB
 후반으로 갈수록 Computing 작업간의 Gap이 커지게 된다. 파일 크기가 크면 클수록 이런 현상이 두드러지게 나타난다.
 
 ReadFile Call은 빠르게 보내졌으나, 결국 디스크가 파일을 읽는 속도는 이전에 테스트해 본 것처럼 순차적으로 읽었을 때와 동일하기 때문에  
-Computing 을 막 시작하는 때에는 처음에 Call을 보내 두었던 작업이 쌓여있어 바쁘게 처리한다.  
-하지만 이후에는 파일이 읽혀야 처리가 가능하기 때문에 텀이 생기게 되어 쓰레드가 놀게 된다.
+Computing 을 막 시작하는 때에는 처음에 Call을 보내 두었던 작업이 쌓여있어 바쁘게 처리된다.
+ 
+하지만 이후에는 겹치는 IO가 많아지기 때문에 Latency가 높아지고, 결국 파일이 읽혀야 처리가 가능하기 때문에 텀이 생기게 되어 쓰레드가 놀게 된다.
 
-그러므로 무작정 ReadFile Call 을 쓰레드를 늘려서 작업해 봤자 일정시간 이후 쓰레드가 놀아버린다.
-그러면 쓰레드가 안놀게 하기 위한 적정 쓰레드 개수가 존재하지 않을까?  
+그러므로 무작정 ReadFile Call을 쓰레드를 늘려서 작업해 봤자 일정시간 이후 쓰레드가 놀아버리는 문제가 발생한다.  
+그러면 쓰레드가 놀지 않으면서 디스크가 Full-Load 되는 적정 쓰레드 개수가 존재하지 않을까?
 
 ![3](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5cf62793-a868-4b18-9f12-6ea17a0be9df)  
 *10000개 Bunch / 4쓰레드 (9377.736092 ms)*
@@ -98,24 +99,25 @@ Computing 을 막 시작하는 때에는 처음에 Call을 보내 두었던 작�
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f7832d51-5afe-47c5-9832-ebfa460afd1c)  
 *10000개 Bunch / 1쓰레드 (9377.556801 ms)*
 
-쓰레드 조금씩 줄여 보았다. 쓰레드 개수를 줄여도 거의 동일하거나 심지어 약간 더 빠른 결과가 나왔다.  
-약간 빠른 이유는 context switch overhead 가 줄어들기 때문으로 볼 수 있다.
+쓰레드 개수를 줄여 보았다. 쓰레드 개수를 줄여도 거의 동일하거나 심지어 약간 더 빠른 결과가 나왔다.  
+약간 빠른 이유는 context switch overhead 가 줄어들기 때문으로 볼 수 있을 것 같다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/4df08165-e689-4616-a6bf-f1d3259b0915)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/de57947d-8128-4240-8a07-c29dcb7159eb)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ed9c99d7-9a7f-4401-a7df-8522dd86d570)
 
-위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.
+쓰레드 개수가 줄어들수록, 위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9397ad9-7401-4254-80f1-117943bcbe66)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/6bbe9c45-10bf-4fee-a1ac-64fdb77166c9)
 
 하지만 위처럼 결국 마지막 파일이 처리되기 시작하는 시간이 같다. 마지막 파일의 읽기가 끝난 순간이 같다는 것이다.
 
-아무리 ReadFile Call 이 빨라졌다고 해도, 디스크가 처리하는 속도보다 더 빠른 속도로 Command 가 들어오기 때문에  
-결국 Queue 에 Command 가 쌓여버린다. 이 경우, 얼마나 빠르게 ReadFile Call 이 들어오던 간에 결국 마지막 파일이 읽어지는 시점은 동일할 것이다.
+아무리 ReadFile Call 이 빨라졌다고 해도, 디스크가 처리하는 속도보다 더 빠른 속도로 ReadFile Call 이 들어오게 되어 겹치는 양이 해소가 되지 않기에  
+계속 Latency가 늘어나게 되고, 결과적으로 마지막 파일의 경우 꽤 빠르게 Call 요청이 들어왔음에도 불구하고 매우 느리게 처리된다.
 
-SSD는 꽤 빠르나 파일 크기가 커서 생기는 현상이라고 볼 수 있다.
+이는 디스크의 읽기 속도 한계 때문에 발생하는 문제로, 해결은 사실상 불가능하다.  
+하지만 큰 파일의 부분만으로도 Computing 이 가능할 경우, 큰 파일을 작은 파일들로 나누어 처리하면 이러한 문제를 어느정도 해소할 수 있다.
 
 ### Small File Size (SSD)
 
