@@ -39,7 +39,10 @@ HDD 는 SSD 와 달리 병렬 처리가 불가능하기 때문에
 
 ### Overlapped IO (HDD)
 
-하지만 HDD 에서는 상황이 좀 다르다.  
+하지만 HDD 에서는 상황이 좀 다르다.
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e393eba9-9c0d-4206-b6c6-adf15b83daab)
+
 실제로 테스트해보면 하나씩 잘라서 보내는 것이 더 빠른 결과를 보여주는데,  
 이는 NCQ 로 인해서 큐에 들어온 섹터 명령을 전부 재정렬하는 데에 시간이 상당히 걸려 나타나는 현상으로 보인다.  
 파일 크기가 클 수록 이는 더 크게 차이가 날 것이다.
