@@ -1,3 +1,5 @@
+### ETC
+
 NCQ (Native Command Queuing)
 
 NVMe 는 여러개의 Command Queue 를 가지고 있어 더욱 효율적으로 병렬적으로 처리가 가능...
@@ -31,7 +33,7 @@ Overlapped IO (HDD)
 ### Overlapped IO
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43)    
-*512MB 40개 (전체 Read 38461ms)*
+*512MB 40개, 20GiB (전체 Read 38461ms)*
 
 여러개의 IO가 다음과 같이 겹쳐서 처리된다.
 
@@ -41,23 +43,24 @@ Overlapped IO (HDD)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/aff60d15-391e-47d7-ba0a-6aa26a806b9e)  
 *512MB 1개 (Read 961.72ms)*
 
-실제로 512MB 파일 1개만 Read 하는 데에 961.72ms 가 걸렸다. 겹치지 않고서 순차적으로 파일을 Read 했을 경우  
-961.72ms * 40 = 38486ms 가 걸린다. 겹쳐서 처리했을 때 (38461ms) 와 거의 비슷하다.
+512MB 파일 1개만 Read 하는 데에 961.72ms 가 걸렸다.  
+겹치지 않고서 순차적으로 파일을 Read 했을 경우 961.72ms * 40 = 38486ms 가 걸릴 것이다.
 
-읽기 속도는  
+이는 겹쳐서 처리했을 때 (38461ms) 와 거의 비슷한 수치로, Overlapped IO를 사용하여 여러 파일을 겹쳐 Read를 수행해도 결국 거의 동일한 성능을 가진다는 것을 알 수 있다.  
+결론적으로 Overlapped IO 를 사용하여 CPU가 노는 동안에 CPU 자원을 더 효율적으로 사용할 수 있다는 데에 의미가 있다.
+
+Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 시간을 이용하여 읽기 속도를 계산해 보면,  
 20 * 1024 MiB / 38.461s = 532 MiB/s 로 현재 SSD 최대 속도와 근접한 모습을 보인다.
 
-결국 SSD 에서의 Overlapped IO 는 몇 개의 파일을 겹치든, 안 겹치고 순차적으로 처리하든, 결국 디스크 속도는 비슷하게 나온다. Overlapped IO 를 사용하여 CPU 자원을 더 효율적으로 사용할 수 있다는 데에 의미가 있다.
-
-SSD 의 경우 워낙 처리 속도가 빠르고, 병렬로 처리가 가능하기 때문에  
-ReadFile Call 을 최소한 디스크 속도에 뒤떨어지지 않게끔 빠르게 보내주어야 한다.
+SSD 의 경우 워낙 읽는 속도가 빠르고, 병렬로 처리가 가능하기 때문에 ReadFile Call 을 최소한 디스크 속도에 뒤떨어져 디스크가 놀지는 않게끔 빠르게 보내주어야 한다.
 
 그럼 SSD 에서 Overlapped IO 사용 시에 ReadFile Call 을 무조건 빠르게 보내는 것이 유리할까?  
 ReadFile Call 을 빠르게 보내기 위해서는 Thread 개수를 늘리면 되고, Compute 이전에 전부 Call 을 보내버리면 된다.
 
 결과는 파일의 사이즈에 따라서 상이하게 나뉜다.
 
-### Large File Size (SSD)
+### Read Call Task -> Computation
+#### Large File Size (SSD)
 
 ```
 File distribution: EXP
