@@ -153,7 +153,9 @@ Total file size: 33.332114 MiB
 
 실제로 24쓰레드로 다시 테스트해 보았는데, 이때 Read Call Task 처리하는 데 걸리는 시간이 0.8136ms 로 중간에 위치했다.
 
-그러면 Read Call Time 을 최소화하면서도 Waiting 시간이 거의 없는 쓰레드 개수는 몇 개일까?  
+그러면 Read Call Time 을 최소화하면서도 Waiting 시간이 거의 없는 쓰레드 개수를 구하고, 이를 Read n Compute Thread Role 로 지정하고,  
+나머지 쓰레드는 전부 Compute 로 Role 을 설정하면 더 좋은 결과를 얻을 수 있지 않을까?
+
 %는 전체 Read Call Task 에서 I/O (보라색) 이 차지하는 비율이다.
 
 ```
