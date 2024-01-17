@@ -1,3 +1,19 @@
+### Overlapped IO
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43)  
+*512MB 40개*
+
+여러개의 IO가 다음과 같이 겹쳐서 처리된다.
+
+파일들이 겹쳐서 처리되기 때문에 파일 하나만 처리하는 것보다 더 큰 Latency 를 보여준다.  
+위처럼 겹치는 파일이 점점 많아질수록 Latency 가 일정 수치만큼 계속 증가하는 것을 확인할 수 있다.
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/aff60d15-391e-47d7-ba0a-6aa26a806b9e)  
+*512MB 1개*
+
+실제로 512MB 파일 1개만 Read 하는 데에 961.72ms 가 걸렸다. 겹치지 않고서 순차적으로 파일을 Read 했을 경우  
+961.72ms * 40 = 38486ms 가 걸린다.
+
 NCQ (Native Command Queuing)
 
 NVMe 는 여러개의 Command Queue 를 가지고 있어 더욱 효율적으로 병렬적으로 처리가 가능...
