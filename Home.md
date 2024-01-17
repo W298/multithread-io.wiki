@@ -132,7 +132,7 @@ Total file size: 33.332114 MiB
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/48dba106-40b5-4c19-b720-784678eb34ea)
 *10000개 Bunch / 32쓰레드 (542.4941ms)*
 
-32쓰레드로 테스트해 보았는데, 이때는 엄청난 성능 향상이 있지는 않았다.  
+32쓰레드로 테스트해 보았는데, 이때는 비약적인 성능 향상이 있지는 않았다.  
 그 이유를 분석해 보았더니, 뒤의 Compute 부분은 확실히 쓰레드가 많아서 빠르게 처리되었지만,  
 앞의 ReadFile Call 이 완료되는 시간은 비슷하거나 오히려 더 느려졌다.
 
