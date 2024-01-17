@@ -26,7 +26,7 @@ Overlapped IO (HDD)
 이는 NCQ 로 인해서 큐에 들어온 섹터 명령을 전부 재정렬하는 데에 시간이 상당히 걸려 나타나는 현상으로 보인다.  
 파일 크기가 클 수록 이는 더 크게 차이가 날 것이다.
 
-결론적으로 HDD 에서 Overlapped IO 를 사용할 시에는 디스크 속도보다 빠르게 ReadFile Call 을 보내줄 경우, 오히려 성능이 낮아지는 문제가 발생할 수 있다.
+결론적으로 HDD 에서 Overlapped IO를 사용할 시에는 디스크 속도보다 빠르게 ReadFile Call을 보내줄 경우, 오히려 성능이 낮아지는 문제가 발생할 수 있다.
 
 ---
 
@@ -38,7 +38,7 @@ Overlapped IO (HDD)
 여러개의 IO가 다음과 같이 겹쳐서 처리된다.
 
 파일들이 겹쳐서 처리되기 때문에 파일 하나만 처리하는 것보다 더 큰 Latency 를 보여준다.  
-위처럼 겹치는 파일이 점점 많아질수록 Latency 가 일정 수치만큼 계속 증가하는 것을 확인할 수 있다.
+위처럼 겹치는 파일이 점점 많아질수록 Latency가 일정 수치만큼 계속 증가하는 것을 확인할 수 있다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/aff60d15-391e-47d7-ba0a-6aa26a806b9e)  
 *512MB 1개 (Read 961.72ms)*
@@ -52,14 +52,18 @@ Overlapped IO (HDD)
 Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 시간을 이용하여 읽기 속도를 계산해 보면,  
 20 * 1024 MiB / 38.461s = 532 MiB/s 로 현재 SSD 최대 속도와 근접한 모습을 보인다.
 
-SSD 의 경우 워낙 읽는 속도가 빠르고, 병렬로 처리가 가능하기 때문에 ReadFile Call 을 최소한 디스크 속도에 뒤떨어져 디스크가 놀지는 않게끔 빠르게 보내주어야 한다.
+### Read Call Task and then Computation
 
-그럼 SSD 에서 Overlapped IO 사용 시에 ReadFile Call 을 무조건 빠르게 보내는 것이 유리할까?  
-ReadFile Call 을 빠르게 보내기 위해서는 Thread 개수를 늘리면 되고, Compute 이전에 전부 Call 을 보내버리면 된다.
+디스크를 최대한으로 사용하기 위해서는 어떻게 해야 할까?  
+ReadFile Call 이 디스크가 읽는 속도보다 느린 간격으로 들어와 디스크가 놀지 않게끔 빠르게 보내주어야 한다. 항상 디스크 큐가 채워져 있어야 한다는 것이다.
+
+SSD 의 경우 워낙 읽는 속도가 빠르고, 병렬로 처리가 가능하기 때문에 ReadFile Call을 상당히 빠르게 보내주어야 Full-Load 를 기대할 수 있다.
+
+그럼 SSD에서 Overlapped IO 사용 시에 ReadFile Call을 무조건 빠르게 보내는 것이 유리할까?  
+ReadFile Call을 빠르게 보내기 위해서는 Thread 개수를 늘리면 되고, Compute 이전에 전부 Call을 보내버리면 된다.
 
 결과는 파일의 사이즈에 따라서 상이하게 나뉜다.
 
-### Read Call Task -> Computation
 #### Large File Size (SSD)
 
 ```
