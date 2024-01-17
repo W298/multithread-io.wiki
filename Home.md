@@ -14,9 +14,21 @@ https://www.cactus-tech.com/resources/blog/details/solid-state-drive-primer-8-co
 HDD 는 SSD 와 달리 병렬 처리가 불가능하기 때문에  
 파일 크기가 커서 여러개의 IO가 겹치는 상황에서 아무리 ReadFile Call 을 빠르게 보내도 의미가 없다.
 
+Overlapped IO (HDD)
+
+하지만 HDD 에서는 상황이 좀 다르다.
+
+*512MB 40개 (전체 Read 96729 ms)*
+
+실제로 테스트해보면 하나씩 잘라서 보내는 것이 더 빠른 결과를 보여주는데,  
+이는 NCQ 로 인해서 큐에 들어온 섹터 명령을 전부 재정렬하는 데에 시간이 상당히 걸려 나타나는 현상으로 보인다.  
+파일 크기가 클 수록 이는 더 크게 차이가 날 것이다.
+
+결론적으로 HDD 에서 Overlapped IO 를 사용할 시에는 디스크 속도보다 빠르게 ReadFile Call 을 보내줄 경우, 오히려 성능이 낮아지는 문제가 발생할 수 있다.
+
 ---
 
-### Overlapped IO (SSD)
+### Overlapped IO
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43)  
 *512MB 40개 (전체 Read 38461ms)*
@@ -40,26 +52,12 @@ HDD 는 SSD 와 달리 병렬 처리가 불가능하기 때문에
 SSD 의 경우 워낙 처리 속도가 빠르고, 병렬로 처리가 가능하기 때문에  
 ReadFile Call 을 최소한 디스크 속도에 뒤떨어지지 않게끔 빠르게 보내주어야 한다.
 
-### Overlapped IO (HDD)
-
-하지만 HDD 에서는 상황이 좀 다르다.
-
-*512MB 40개 (전체 Read 96729 ms)*
-
-실제로 테스트해보면 하나씩 잘라서 보내는 것이 더 빠른 결과를 보여주는데,  
-이는 NCQ 로 인해서 큐에 들어온 섹터 명령을 전부 재정렬하는 데에 시간이 상당히 걸려 나타나는 현상으로 보인다.  
-파일 크기가 클 수록 이는 더 크게 차이가 날 것이다.
-
-결론적으로 HDD 에서 Overlapped IO 를 사용할 시에는 디스크 속도보다 빠르게 ReadFile Call 을 보내줄 경우, 오히려 성능이 낮아지는 문제가 발생할 수 있다.
-
-### SSD
-
 그럼 SSD 에서 Overlapped IO 사용 시에 ReadFile Call 을 무조건 빠르게 보내는 것이 유리할까?  
 ReadFile Call 을 빠르게 보내기 위해서는 Thread 개수를 늘리면 된다.
 
 결과는 파일의 사이즈에 따라서 상이하게 나뉜다.
 
-#### Large File Size (SSD)
+### Large File Size (SSD)
 
 ```
 File distribution: EXP
@@ -108,7 +106,7 @@ ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간�
 
 SSD는 꽤 빠르나 파일 크기가 커서 생기는 현상이라고 볼 수 있다.
 
-#### Small File Size (SSD)
+### Small File Size (SSD)
 
 파일 사이즈를 상당히 작게 잡았더니 CPU가 바쁘게 일하고 디스크가 노는 문제가 발생하였다.  
 이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 Queue 가 계속 비어 이런 문제가 발생하였다.
