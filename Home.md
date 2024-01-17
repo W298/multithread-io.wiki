@@ -55,7 +55,7 @@ ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간�
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f7832d51-5afe-47c5-9832-ebfa460afd1c)
 *10000개 Bunch / 1쓰레드 (9377.556801 ms)*
 
-쓰레드 1개로 하는 것이 모든 테스트에서 16쓰레드로 하는 것보다 더 좋은 결과가 나왔다!
+쓰레드 1개로 하는 것이 16쓰레드로 하는 것보다 더 좋은 결과가 나왔다!
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/4df08165-e689-4616-a6bf-f1d3259b0915)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/de57947d-8128-4240-8a07-c29dcb7159eb)
@@ -64,7 +64,9 @@ ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간�
 위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.  
 하지만 아무리 ReadFile Call 이 빨라졌다고 해도,
 SSD가 처리하는 속도보다 더 빠른 속도로, Command 들이 들어오기 때문에 결국 Queue 에 Command 가 쌓여버린다.  
-이 경우, 얼마나 빠르게 ReadFile Call 이 완료되든 간에 의미가 없는 것이다.
+이 경우, 얼마나 빠르게 ReadFile Call 이 송신되던 간에 결국 마지막 파일이 읽어지는 시점은 동일할 것이다.
+
+위 결과는 16쓰레드가 context switch overhead 때문에 약간 더 느린 것으로 볼 수 있다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9397ad9-7401-4254-80f1-117943bcbe66)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/6bbe9c45-10bf-4fee-a1ac-64fdb77166c9)
