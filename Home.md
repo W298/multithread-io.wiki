@@ -169,10 +169,19 @@ Total file size: 33.332114 MiB
 (Rnc) 12 Thread (C) 16 Thread - 1612ms (10%) 450ms
 (Rnc) 12 Thread (C) 12 Thread - 1614ms (10%) 439ms
 (Rnc) 08 Thread (C) 12 Thread - 1495ms (6%) 472ms
-
 ```
 
-#### Summary
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/01871645-9941-4998-bbc4-b9393ee286a2)
+
+24쓰레드 (Both)
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/512eca41-b327-4b9b-b636-ad3178da4a69)
+
+12/12 쓰레드
+
+여러번 테스트를 진행해 보았는데, 12/12 가 가장 좋은 결과를 보였다.
+
+### Summary
 
 만일 (디스크가 파일을 Read 하는 데 걸리는 시간) < (CPU 가 ReadFile Call 처리하는 데 걸리는 시간)  
 일 경우 Disk Queue 가 비어있는 순간이 많아져 Disk 가 놀고, CPU 만 바쁘게 일할 것이다.
