@@ -116,7 +116,7 @@ Total file size: 33.332114 MiB
 ```
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/1d083ff2-fa73-4f04-9b58-45585e5c0d78)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e8ccfddf-f069-4578-af8c-db67b234339a)
-*10000개 Bunch / 4쓰레드 (1732.4254 ms)*
+*10000개 Bunch / 4쓰레드 (1844.8245ms)*
 
 파일 사이즈를 상당히 작게 잡았더니 CPU가 바쁘게 일하고 디스크가 노는 문제가 발생하였다.  
 이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 Queue 가 계속 비어 이런 문제가 발생하였다. 위에서 볼 수 있듯이 디스크 Operation 이 드문드문 빠져있다.
@@ -124,13 +124,13 @@ Total file size: 33.332114 MiB
 그래서 쓰레드의 개수를 늘려 ReadFile Call 을 빠르게 처리할 필요가 있다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f20fc613-bc57-42cb-a6c8-7e89f48150ec)
-*10000개 Bunch / 16쓰레드 (545.7515 ms)*
+*10000개 Bunch / 16쓰레드 (607.7515ms)*
 
 16쓰레드로 테스트해 보았는데 비약적인 성능 향상이 있었다. 4 쓰레드로 했을 때보다 ReadFile Call 완료 시간이 200ms 정도 빨라졌다.  
 뿐만 아니라 ReadFile Call 이후에도 Compute 해야 할 일들이 지체없이 Queue 에 쌓여있기 때문에, 16쓰레드로 이 일들을 처리하니 훨씬 빠르게 작업들을 완료할 수 있었다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/48dba106-40b5-4c19-b720-784678eb34ea)
-*10000개 Bunch / 32쓰레드 (476.5940 ms)*
+*10000개 Bunch / 32쓰레드 (542.4941ms)*
 
 32쓰레드로 테스트해 보았는데, 이때는 엄청난 성능 향상이 있지는 않았다.  
 그 이유를 분석해 보았더니, 뒤의 Compute 부분은 확실히 쓰레드가 많아서 빠르게 처리되었지만,  
