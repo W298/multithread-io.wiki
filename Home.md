@@ -50,7 +50,14 @@ ReadFile Call 을 최소한 디스크 속도에 뒤떨어지지 않게끔 빠르
 
 결론적으로 HDD는 작업이 밀리면 안되는 제약이 있고, SSD는 작업이 밀려도 상관없다.
 
-### Large File Size
+### SSD
+
+그럼 SSD 에서 Overlapped IO 사용 시에 ReadFile Call 을 무조건 빠르게 보내는 것이 유리할까?  
+ReadFile Call 을 빠르게 보내기 위해서는 Thread 개수를 늘리면 된다.
+
+결과는 파일의 사이즈에 따라서 상이하게 나뉜다.
+
+#### Large File Size (SSD)
 
 ```
 File distribution: EXP
@@ -63,7 +70,8 @@ Total file size: 4999.639139 MiB
 ![2](https://github.com/W298/MultithreadIOSimulator/assets/25034289/8f92b6ef-064b-4371-ada2-76dc7e96f101)
 *10000개 Bunch / 16쓰레드 (9382.308006 ms)*
 
-다음과 같은 문제가 발생한다.  
+파일의 크기가 큰 경우 CPU 는 놀고, 디스크는 열심히 일하는 위와 같은 문제가 발생한다.
+
 ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간이 소비되기 때문에  
 위처럼 초반에 바짝 작업을 하고서, 다음 작업들은 읽힐때까지 시간이 걸리기 때문에 쓰레드는 할 일이 없어진다. 그래서 위와 같이 쓰레드가 놀게 된다.
 
@@ -73,24 +81,22 @@ ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간�
 ![3](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5cf62793-a868-4b18-9f12-6ea17a0be9df)
 *10000개 Bunch / 4쓰레드 (9377.736092 ms)*
 
-쓰레드를 4개로 줄여 보았다. context switch overhead 가 줄어들기 때문에 비슷하거나 약간 더 빨라진 것을 확인할 수 있다.
-
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/58985dac-b3a9-4048-a709-6a8b5fb60f88)
 *10000개 Bunch / 2쓰레드 (9379.302979 ms)*
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f7832d51-5afe-47c5-9832-ebfa460afd1c)
 *10000개 Bunch / 1쓰레드 (9377.556801 ms)*
 
-쓰레드 1개로 하는 것이 16쓰레드로 하는 것보다 더 좋은 결과가 나왔다!
+쓰레드 조금씩 줄여 보았다. 쓰레드 개수를 줄여도 거의 동일하거나 심지어 약간 더 빠른 결과가 나왔다.  
+약간 빠른 이유는 context switch overhead 가 줄어들기 때문으로 볼 수 있다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/4df08165-e689-4616-a6bf-f1d3259b0915)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/de57947d-8128-4240-8a07-c29dcb7159eb)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ed9c99d7-9a7f-4401-a7df-8522dd86d570)
 
 위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.  
-하지만 아무리 ReadFile Call 이 빨라졌다고 해도,
-SSD가 처리하는 속도보다 더 빠른 속도로, Command 들이 들어오기 때문에 결국 Queue 에 Command 가 쌓여버린다.  
-이 경우, 얼마나 빠르게 ReadFile Call 이 송신되던 간에 결국 마지막 파일이 읽어지는 시점은 동일할 것이다.
+하지만 아무리 ReadFile Call 이 빨라졌다고 해도, 디스크가 처리하는 속도보다 더 빠른 속도로 Command 가 들어오기 때문에  
+결국 Queue 에 Command 가 쌓여버린다. 이 경우, 얼마나 빠르게 ReadFile Call 이 들어오던 간에 결국 마지막 파일이 읽어지는 시점은 동일할 것이다.
 
 위 결과는 16쓰레드가 context switch overhead 때문에 약간 더 느린 것으로 볼 수 있다.
 
@@ -99,10 +105,14 @@ SSD가 처리하는 속도보다 더 빠른 속도로, Command 들이 들어오�
 
 위처럼 결국 마지막 파일이 처리되기 시작하는 시간이 같다. 마지막 파일의 읽기가 끝난 순간이 같다는 것이다.
 
+#### Small File Size
+
+
+
+#### Summary
+
 만일 파일을 읽는 데에 걸리는 시간이 ReadFile Call 처리 속도보다 빠를 경우, Disk 가 놀게 될 것이다.  
 이 경우 쓰레드를 추가하여 ReadFile Call 을 좀 더 빠르게 처리해주면 Optimal 한 값을 구할 수 있을 것이다.
 
 이러한 효과는 파일 크기가 클수록, 디스크 읽기 속도가 느릴수록 더 잘 드러나게 된다.  
 반대로 파일 크기가 작을수록, 디스크 읽기 속도가 빠를수록 쓰레드는 의미있는 숫자가 될 것이다.
-
-### Small File Size
