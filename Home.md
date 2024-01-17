@@ -53,7 +53,7 @@ SSD 의 경우 워낙 처리 속도가 빠르고, 병렬로 처리가 가능하�
 ReadFile Call 을 최소한 디스크 속도에 뒤떨어지지 않게끔 빠르게 보내주어야 한다.
 
 그럼 SSD 에서 Overlapped IO 사용 시에 ReadFile Call 을 무조건 빠르게 보내는 것이 유리할까?  
-ReadFile Call 을 빠르게 보내기 위해서는 Thread 개수를 늘리면 된다.
+ReadFile Call 을 빠르게 보내기 위해서는 Thread 개수를 늘리면 되고, Compute 이전에 전부 Call 을 보내버리면 된다.
 
 결과는 파일의 사이즈에 따라서 상이하게 나뉜다.
 
@@ -147,18 +147,16 @@ Total file size: 33.332114 MiB
 결국 2배 더 많이 Read Call Task 를 처리할 수 있었으나, 이에 소요되는 시간이 1.2177ms 로 이전보다 (0.6461ms) 2배가 되면서  
 성능 향상이 이루어지지 못한 것이다.
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/dbfeec36-4d9d-409e-9de0-1f09a58a7afe)
+### Thread Role (Small File Size)
 
-*10000개 Bunch / 24쓰레드*
-
-실제로 24쓰레드로 다시 테스트해 보았는데, 이때 Read Call Task 처리하는 데 걸리는 시간이 0.8136ms 로 중간에 위치했다.
+결국 Read Call Task 를 빠르게 처리하는 데에는 한계에 부딪혔다. 그러면 결국 남은 것은 Compute Time 이다.  
+파일 사이즈가 큰 경우 Compute Time 이 큰 의미를 갖지는 못했으나, 파일 사이즈가 현재 상당히 작고 많기 때문에 Compute Time 이 중요하게 작용한다.
 
 그러면 Read Call Time 을 최소화하면서도 Waiting 시간이 거의 없는 쓰레드 개수를 구하고, 이를 Read n Compute Thread Role 로 지정하고,  
 나머지 쓰레드는 전부 Compute 로 Role 을 설정하면 더 좋은 결과를 얻을 수 있지 않을까?
 
-%는 전체 Read Call Task 에서 I/O (보라색) 이 차지하는 비율이다.
-
 ```
+%는 전체 Read Call Task 에서 I/O (보라색) 이 차지하는 비율이다.
 32 Thread - 1434ms (49%) 527ms
 24 Thread - 1420ms (36%) 524ms
 16 Thread - 1438ms (22%) 602ms
@@ -181,7 +179,8 @@ Total file size: 33.332114 MiB
 
 12/12 쓰레드
 
-여러번 테스트를 진행해 보았는데, 12/12 가 가장 좋은 결과를 보였다.
+여러번 테스트를 진행해 보았는데, 12/12 가 가장 좋은 결과를 보였다.  
+이는 파일 구조, 사이즈, Compute Time 에 따라서 다른 결과를 보여줄 것이다.
 
 ### Summary
 
