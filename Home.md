@@ -44,7 +44,7 @@ ReadFile Call 을 최소한 디스크 속도에 뒤떨어지지 않게끔 빠르
 
 하지만 HDD 에서는 상황이 좀 다르다.
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e393eba9-9c0d-4206-b6c6-adf15b83daab)
+*512MB 40개 (전체 Read 96729 ms)*
 
 실제로 테스트해보면 하나씩 잘라서 보내는 것이 더 빠른 결과를 보여주는데,  
 이는 NCQ 로 인해서 큐에 들어온 섹터 명령을 전부 재정렬하는 데에 시간이 상당히 걸려 나타나는 현상으로 보인다.  
