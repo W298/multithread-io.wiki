@@ -18,6 +18,11 @@ HDD 는 SSD 와 달리 병렬 처리가 불가능하기 때문에
 이는 NCQ 로 인해서 큐에 들어온 섹터 명령을 전부 재정렬하는 데에 시간이 상당히 걸려  
 나타나는 현상으로 보인다. 파일 크기가 클 수록 이는 더 크게 차이가 날 것이다.
 
+SSD 의 경우 워낙 처리 속도가 빠르고,  
+병렬로 처리가 가능하기 때문에 ReadFile Call 을 최대한 빠르게 보내는 것이 유리하다.
+
+
+
 ### Large File Size
 
 ```
@@ -58,7 +63,7 @@ ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간�
 
 위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.  
 하지만 아무리 ReadFile Call 이 빨라졌다고 해도,
-Disk Queue 에 쌓인 데이터가 있는 이상, 얼마나 빠르게 ReadFile Call 이 완료되든 간에 의미가 없는 것이다.
+Disk Queue 에 쌓인 데이터가 너무 많아, 얼마나 빠르게 ReadFile Call 이 완료되든 간에 의미가 없는 것이다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9397ad9-7401-4254-80f1-117943bcbe66)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/6bbe9c45-10bf-4fee-a1ac-64fdb77166c9)
