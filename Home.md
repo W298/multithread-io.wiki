@@ -1,5 +1,4 @@
 NCQ (Native Command Queuing)
-를 사용하면 병렬적으로 Command 를 처리할 수 있음
 
 NVMe 는 여러개의 Command Queue 를 가지고 있어 더욱 효율적으로 병렬적으로 처리가 가능...
 
@@ -11,6 +10,13 @@ SSD 는 내부적으로 여러 개의 NAND 플래시로 이루어져 있다.
 
 https://csmylov.blogspot.com/2017/02/ssd_27.html
 https://www.cactus-tech.com/resources/blog/details/solid-state-drive-primer-8-controller-architecture-channels-and-banks/
+
+HDD 는 SSD 와 달리 병렬 처리가 불가능하기 때문에  
+파일 크기가 커서 여러개의 IO가 겹치는 상황에서 아무리 ReadFile Call 을 빠르게 보내도 의미가 없다.
+
+하지만 실제로 테스트해보면 하나씩 잘라서 보내는 것이 더 빠른 결과를 보여주는데,  
+이는 NCQ 로 인해서 큐에 들어온 섹터 명령을 전부 재정렬하는 데에 시간이 상당히 걸려  
+나타나는 현상으로 보인다.
 
 ### Large File Size
 
