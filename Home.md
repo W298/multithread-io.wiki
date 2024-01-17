@@ -108,8 +108,21 @@ SSD는 꽤 빠르나 파일 크기가 커서 생기는 현상이라고 볼 수 �
 
 ### Small File Size (SSD)
 
+```
+File distribution: EXP
+File size: 1024 ~ 1048576, Mean(4096), Variance(1048576)
+File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.390625 ms)
+Total file size: 33.332114 MiB
+```
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/1d083ff2-fa73-4f04-9b58-45585e5c0d78)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e8ccfddf-f069-4578-af8c-db67b234339a)
+*10000개 Bunch / 4쓰레드 (1732.4254 ms)*
+
 파일 사이즈를 상당히 작게 잡았더니 CPU가 바쁘게 일하고 디스크가 노는 문제가 발생하였다.  
-이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 Queue 가 계속 비어 이런 문제가 발생하였다.
+이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 Queue 가 계속 비어 이런 문제가 발생하였다.  
+위에서 볼 수 있듯이 디스크 Operation 이 드문드문 빠져있다.
+
+뿐만 아니라 ReadFile Call 이후에도 Compute 해야 할 일들이 지체없이 Queue 에 쌓여있기 때문에 이를 처리하는 데에 쓰레드의 역할이 크다.
 
 이전과는 달리 총 소요시간이 상당히 차이나게 되기 때문에 이 경우 쓰레드 개수를 늘려 해결해야만 한다.
 
