@@ -69,7 +69,7 @@ SSD가 처리하는 속도보다 더 빠른 속도로, Command 들이 들어오�
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9397ad9-7401-4254-80f1-117943bcbe66)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/6bbe9c45-10bf-4fee-a1ac-64fdb77166c9)
 
-위처럼 결국 마지막 파일이 처리되기 시작하는 시간이 같다. 1개 쓰레드로 처리할 경우 작업 간에 텀이 별로 없고, 4개 스레드로 처리할 경우 작업 간에 텀이 상대적으로 긴 차이다.
+위처럼 결국 마지막 파일이 처리되기 시작하는 시간이 같다. 마지막 파일의 읽기가 끝난 순간이 같다는 것이다.
 
 만일 파일을 읽는 데에 걸리는 시간이 ReadFile Call 처리 속도보다 빠를 경우, Disk 가 놀게 될 것이다.  
 이 경우 쓰레드를 추가하여 ReadFile Call 을 좀 더 빠르게 처리해주면 Optimal 한 값을 구할 수 있을 것이다.
