@@ -49,7 +49,9 @@ Overlapped IO (HDD)
 **실제로 테스트 ㄱㄱ**
 
 이는 겹쳐서 처리했을 때 (38461ms) 와 거의 비슷한 수치로, Overlapped IO를 사용하여 여러 파일을 겹쳐 Read를 수행해도 결국 거의 동일한 성능을 가진다는 것을 알 수 있다.  
-결론적으로 Overlapped IO 를 사용하여 CPU가 노는 동안에 CPU 자원을 더 효율적으로 사용할 수 있다는 데에 의미가 있다.
+결론적으로 Overlapped IO 를 사용하여 CPU가 노는 동안에 CPU 자원을 더 효율적으로 사용할 수 있다는 데에 의미가 있다. 
+
+하지만 Computing이 결국 읽기가 끝난 후에 해야하기 때문에 결론적으로 Overlapped IO의 이점을 살릴 수 없다고 볼 수 있다.
 
 Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 시간을 이용하여 읽기 속도를 계산해 보면,  
 20 * 1024 MiB / 38.461s = 532 MiB/s 로 현재 SSD 최대 속도와 근접한 모습을 보인다.
@@ -58,6 +60,8 @@ Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 �
 
 디스크를 최대한으로 사용하기 위해서는 어떻게 해야 할까?  
 ReadFile Call 이 디스크가 읽는 속도보다 느린 간격으로 들어와 디스크가 놀지 않게끔 빠르게 보내주어야 한다. 항상 디스크 큐가 채워져 있어야 한다는 것이다.
+
+**그림으로 설명하기**
 
 SSD 의 경우 워낙 읽는 속도가 빠르고, 병렬로 처리가 가능하기 때문에 ReadFile Call을 상당히 빠르게 보내주어야 Full-Load 를 기대할 수 있다.
 
@@ -117,10 +121,12 @@ Computing 을 막 시작하는 때에는 처음에 Call을 보내 두었던 작�
 
 아무리 ReadFile Call 이 빨라졌다고 해도, 디스크가 처리하는 속도보다 더 빠른 속도로 ReadFile Call 이 들어오게 되어 겹치는 양이 해소가 되지 않기에 계속 Latency가 늘어나게 되고, 결과적으로 마지막 파일의 경우 꽤 빠르게 Call 요청이 들어왔음에도 불구하고 매우 느리게 처리된다.
 
+**겹치는거 그림으로 설명하기**
+
 이는 디스크의 읽기 속도 한계 때문에 발생하는 문제로, 해결은 사실상 불가능하다.  
 하지만 큰 파일의 부분만으로도 Computing 이 가능할 경우, 큰 파일을 작은 파일들로 나누어 처리하면 Computing 시작 시간을 단축시킬 수는 있다.
 
-**또는 ReadFile Call, Computing, ReadFile Call, Computing 과 같이 번갈아 가면서 처리해도 동일한 시간이 나올 것이다.**
+**또는 ReadFile Call, Computing, ReadFile Call, Computing 과 같이 번갈아 가면서 처리해도 동일한 시간이 나올 걸요?**
 
 ### Small File Size (SSD)
 
@@ -134,8 +140,9 @@ Total file size: 33.332114 MiB
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e8ccfddf-f069-4578-af8c-db67b234339a)  
 *10000개 Bunch / 4쓰레드 (1844.8245ms)*
 
-파일 사이즈를 상당히 작게 잡았더니 CPU가 바쁘게 일하고 디스크가 노는 문제가 발생하였다.  
-이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 Queue 가 계속 비어 이런 문제가 발생하였다. 위에서 볼 수 있듯이 디스크 Operation 이 드문드문 빠져있다.
+파일 사이즈를 작게 잡았더니 CPU가 바쁘게 일하고 디스크가 노는 문제가 발생하였다.  
+이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 큐가 계속 비어 이런 문제가 발생하였다.  
+위에서 볼 수 있듯이 디스크 Operation이 드문드문 빠져있다.
 
 그래서 쓰레드의 개수를 늘려 ReadFile Call 을 빠르게 처리할 필요가 있다.
 
