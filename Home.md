@@ -19,7 +19,7 @@ HDD 는 SSD 와 달리 병렬 처리가 불가능하기 때문에
 ### Overlapped IO (SSD)
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43)  
-*512MB 40개*
+*512MB 40개 (전체 Read 38461ms)*
 
 여러개의 IO가 다음과 같이 겹쳐서 처리된다.
 
@@ -27,7 +27,7 @@ HDD 는 SSD 와 달리 병렬 처리가 불가능하기 때문에
 위처럼 겹치는 파일이 점점 많아질수록 Latency 가 일정 수치만큼 계속 증가하는 것을 확인할 수 있다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/aff60d15-391e-47d7-ba0a-6aa26a806b9e)  
-*512MB 1개*
+*512MB 1개 (Read 961.72ms)*
 
 실제로 512MB 파일 1개만 Read 하는 데에 961.72ms 가 걸렸다. 겹치지 않고서 순차적으로 파일을 Read 했을 경우  
 961.72ms * 40 = 38486ms 가 걸린다. 겹쳐서 처리했을 때 (38461ms) 와 거의 비슷하다.
@@ -35,8 +35,7 @@ HDD 는 SSD 와 달리 병렬 처리가 불가능하기 때문에
 읽기 속도는  
 20 * 1024 MiB / 38.461s = 532 MiB/s 로 현재 SSD 최대 속도와 근접한 모습을 보인다.
 
-결국 SSD 에서의 Overlapped IO 는 몇 개의 파일을 겹치든, 안 겹치고 순차적으로 처리하든, 결국 디스크 속도는 비슷하게 나온다.  
-Overlapped IO 를 사용하여 CPU 자원을 더 효율적으로 사용할 수 있다는 데에 의미가 있다.
+결국 SSD 에서의 Overlapped IO 는 몇 개의 파일을 겹치든, 안 겹치고 순차적으로 처리하든, 결국 디스크 속도는 비슷하게 나온다. Overlapped IO 를 사용하여 CPU 자원을 더 효율적으로 사용할 수 있다는 데에 의미가 있다.
 
 ### Overlapped IO (HDD)
 
