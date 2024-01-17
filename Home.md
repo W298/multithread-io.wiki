@@ -6,6 +6,12 @@ NVMe 는 여러개의 Command Queue 를 가지고 있어 더욱 효율적으로 
 https://en.wikipedia.org/wiki/Native_Command_Queuing#cite_note-ahci-nvme-17
 https://sata-io.org/sites/default/files/documents/NVMe%20and%20AHCI%20as%20SATA%20Express%20Interface%20Options%20-%20Whitepaper_.pdf
 
+SSD 는 내부적으로 여러 개의 NAND 플래시로 이루어져 있다.  
+이러한 NAND 플래시를 동시에 처리할 수 있게 해주는 것이 채널로 구성된다.
+
+https://csmylov.blogspot.com/2017/02/ssd_27.html
+https://www.cactus-tech.com/resources/blog/details/solid-state-drive-primer-8-controller-architecture-channels-and-banks/
+
 ### Large File Size
 
 ```
