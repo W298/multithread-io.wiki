@@ -144,38 +144,43 @@ Total file size: 33.332114 MiB
 이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 큐가 계속 비어 이런 문제가 발생하였다.  
 위에서 볼 수 있듯이 디스크 Operation이 드문드문 빠져있다.
 
-그래서 쓰레드의 개수를 늘려 ReadFile Call 을 빠르게 처리할 필요가 있다.
+그래서 쓰레드의 개수를 늘려 ReadFile Call을 빠르게 보낼 필요가 있다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f20fc613-bc57-42cb-a6c8-7e89f48150ec)  
 *10000개 Bunch / 16쓰레드 (607.7515ms)*
 
-16쓰레드로 테스트해 보았는데 비약적인 성능 향상이 있었다. 4 쓰레드로 했을 때보다 ReadFile Call 완료 시간이 200ms 정도 빨라졌다.  
-뿐만 아니라 ReadFile Call 이후에도 Compute 해야 할 일들이 지체없이 Queue 에 쌓여있기 때문에, 16쓰레드로 이 일들을 처리하니 훨씬 빠르게 작업들을 완료할 수 있었다.
+16쓰레드로 테스트해 보았는데 비약적인 성능 향상이 있었다. 이에는 두가지 이유가 있는데,
+1. 4쓰레드로 했을 때보다 ReadFile Call 완료 시간이 200ms 정도 빨라졌다.  
+2. 16쓰레드로 작업을 처리하니 4쓰레드로 처리하는 것보다 Compute Time을 단축시킬 수 있었다.
+
+그러면 더 많은 쓰레드를 이용하면 더 많은 성능 향상을 기대할 수 있지 않을까?
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/48dba106-40b5-4c19-b720-784678eb34ea)  
 *10000개 Bunch / 32쓰레드 (542.4941ms)*
 
-32쓰레드로 테스트해 보았는데, 이때는 비약적인 성능 향상이 있지는 않았다.  
-그 이유를 분석해 보았더니, 뒤의 Compute 부분은 확실히 쓰레드가 많아서 빠르게 처리되었지만,  
+32쓰레드로 테스트해 보았는데, 이때는 비약적인 성능 향상이 있지는 않았다.
+
+그 이유를 분석해 보았더니, 뒤의 Compute 부분은 확실히 쓰레드가 많아 빠르게 처리되었지만,  
 앞의 ReadFile Call 이 완료되는 시간은 비슷하거나 오히려 더 느려졌다.
 
-그 이유는 커널이 단위 시간 당 처리할 수 있는 Operation 에 한계가 있어, 아무리 빠르게 많이 CreateFile / ReadFile 을 해도  
-결국 Waiting 을 하기 때문에 성능 향상이 이루어지지 못한 것이다.
+그 이유는 커널이 단위 시간 당 처리할 수 있는 Operation 에 한계가 있어, 아무리 빠르게 많이 CreateFile / ReadFile Call을 보내도  
+결국 커널이 이전 작업을 처리하기까지 쓰레드가 Waiting을 하기 때문에 성능 향상이 이루어지지 못한 것이다.  
+간단히 말하면 커널에서 병목 현상이 생긴 것이다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/a5d92bdf-31f4-49bd-b978-90dad5ba12e8)  
 *10000개 Bunch / 32쓰레드*
 
 실제로 위를 보면 쓰레드에 보라색으로 칠해진 곳에서 Waiting 을 하고 있다. CreateFile 을 바로 처리하지 못하고 기다리고 있는 것이다.  
-결국 2배 더 많이 Read Call Task 를 처리할 수 있었으나, 이에 소요되는 시간이 1.2177ms 로 이전보다 (0.6461ms) 2배가 되면서  
+결국 단위 시간당 2배 만큼 Read Call Task 를 보냈으나, 이에 소요되는 시간이 1.2177ms 로 이전보다 (0.6461ms) 2배가 되면서  
 성능 향상이 이루어지지 못한 것이다.
 
 ## Thread Role (Small File Size)
 
-결국 Read Call Task 를 빠르게 처리하는 데에는 한계에 부딪혔다. 그러면 결국 남은 것은 Compute Time 이다.  
+결국 Read Call Task를 빠르게 처리하는 데에는 한계에 부딪혔다. 그러면 결국 남은 것은 Compute Time 이다.  
 파일 사이즈가 큰 경우 Compute Time 이 큰 의미를 갖지는 못했으나, 파일 사이즈가 현재 상당히 작고 많기 때문에 Compute Time 이 중요하게 작용한다.
 
-그러면 Read Call Time 을 최소화하면서도 Waiting 시간이 거의 없는 쓰레드 개수를 구하고, 이를 Read n Compute Thread Role 로 지정하고,  
-나머지 쓰레드는 전부 Compute 로 Role 을 설정하면 더 좋은 결과를 얻을 수 있지 않을까?
+그러면 Read Call Time을 최소화하면서도 Waiting 시간이 거의 없는 쓰레드 개수만큼을 Read Call Task Role로 할당하고,  
+나머지 쓰레드는 전부 Compute Task Role로 설정하면 더 좋은 결과를 얻을 수 있지 않을까?
 
 ```
 %는 전체 Read Call Task 에서 I/O (보라색) 이 차지하는 비율이다.
@@ -201,6 +206,8 @@ Total file size: 33.332114 MiB
 
 여러번 테스트를 진행해 보았는데, 12/12 가 가장 좋은 결과를 보였다.  
 이는 파일 구조, 사이즈, Compute Time 에 따라서 다른 결과를 보여줄 것이다.
+
+**또는 카운팅을 활용하여 번갈아 가면서 읽으면 ReadFile Call 이 상대적으로 느려지게 만들 수 있기 때문에 유리해진다.**
 
 ## Summary
 
