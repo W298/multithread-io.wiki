@@ -1,3 +1,11 @@
+NCQ (Native Command Queuing)
+를 사용하면 병렬적으로 Command 를 처리할 수 있음
+
+NVMe 는 여러개의 Command Queue 를 가지고 있어 더욱 효율적으로 병렬적으로 처리가 가능...
+
+https://en.wikipedia.org/wiki/Native_Command_Queuing#cite_note-ahci-nvme-17
+https://sata-io.org/sites/default/files/documents/NVMe%20and%20AHCI%20as%20SATA%20Express%20Interface%20Options%20-%20Whitepaper_.pdf
+
 ### Large File Size
 
 ```
