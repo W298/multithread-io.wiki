@@ -132,7 +132,7 @@ Total file size: 4999.639139 MiB (1만개)
 파일의 크기가 상당히 큰 경우, 아무리 SSD가 빠르다고 해도 ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간이 소비되기 때문에  
 후반으로 가면 파일이 다 읽혀지기를 기다리기에 Computing 작업간의 Gap이 생기게 된다. 파일 크기가 크면 클수록 이 Gap이 더 커지게 된다.
 
-<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/19f9ef9f-1e63-4d6d-a5ee-a73b2732b941" height="400px" />
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/19f9ef9f-1e63-4d6d-a5ee-a73b2732b941" height="350px" />
 
 ReadFile Call은 빠르게 보내졌으나, 결국 디스크가 파일을 읽는 속도는 이전에 테스트해 본 것처럼 순차적으로 읽었을 때와 비슷하다.  
 
