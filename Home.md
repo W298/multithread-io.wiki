@@ -31,6 +31,8 @@ Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 �
 
 ## Read Call Task (CreateFile / ReadFile) Overhead
 
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/4c1dd9b0-2d5e-49cc-ab13-daaf33aa8f33)
+
 | Size   | CF  | RF   |
 | ------ | --- | ---- |
 | 512MiB | 0.1 | 56   |
@@ -44,7 +46,6 @@ Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 �
 | 4KiB   | 0.1 | 0.05 |
 | 1KiB   | 0.1 | 0.05 |
 | 512B   | 0.1 | 0.04 |
-
 
 ## Read Call Task and then Computation
 
