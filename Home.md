@@ -68,7 +68,8 @@ Total file size: 3.9GiB (100만개)
 
 ### File Count
 
-<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/ade2ea9a-56ff-41d8-8c4a-8632672bdf62" width="600px" />  
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/ade2ea9a-56ff-41d8-8c4a-8632672bdf62" width="600px" />
+
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5348a920-07af-4480-997e-c15a2fbb2721)  
 *<싱글 쓰레드 - 4KiB 100만개, 3.9GiB>*
 
