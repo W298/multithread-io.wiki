@@ -64,12 +64,11 @@ Total file size: 3.9GiB (100만개)
 | 1KiB   | 0.1 | 0.05 |
 | 512B   | 0.1 | 0.04 |
 
-파일 크기가 커질수록 ReadFile에 소요되는 시간이 지수함수적으로 증가한다.  
-CreateFile의 경우 파일 크기에 연관되어 있지 않다.
+파일 크기가 커질수록 ReadFile에 소요되는 시간이 지수함수적으로 증가한다. CreateFile의 경우 파일 크기에 연관되어 있지 않다.
 
 ### File Count
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ade2ea9a-56ff-41d8-8c4a-8632672bdf62)
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/ade2ea9a-56ff-41d8-8c4a-8632672bdf62" width="600px" />  
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5348a920-07af-4480-997e-c15a2fbb2721)  
 *<싱글 쓰레드 - 4KiB 100만개, 3.9GiB>*
 
