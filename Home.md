@@ -156,8 +156,9 @@ Computing 을 막 시작하는 때에는 초반에 쓰레드들이 보내두었�
 
 <img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/4df08165-e689-4616-a6bf-f1d3259b0915" width="700px" />
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/de57947d-8128-4240-8a07-c29dcb7159eb)
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ed9c99d7-9a7f-4401-a7df-8522dd86d570)
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/de57947d-8128-4240-8a07-c29dcb7159eb" width="700px" />
+
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/ed9c99d7-9a7f-4401-a7df-8522dd86d570" width="700px" />
 
 쓰레드 개수가 줄어들수록, 위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.
 
