@@ -262,3 +262,8 @@ Memory Mapped File은 Read 시간이 따로 존재하는 것이 아닌 해당 �
 
 기존에는 Pre-define 된 시간동안 Compute를 진행하는 것으로 했으나, MMAP은 순수히 Compute 하는 시간을 분리할 수 없기 때문에  
 파일 크기에 비례하는 작업을 수행하는 것으로 변경하였다.
+
+작업은 Check Sum을 구하는 코드로 구성하였다.
+
+370ms
+
