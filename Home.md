@@ -223,9 +223,12 @@ Total file size: 33.332114 MiB
 (Rnc) 08 Thread (C) 12 Thread - 1495ms (6%) 472ms
 ```
 
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/fba70d65-7b2e-4d43-9f7e-912acfc0e1d5)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/768e09ab-3a4f-4ce3-9fcf-a173e7f75e57)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/01871645-9941-4998-bbc4-b9393ee286a2)  
 *24쓰레드 (Both)*
+
+<br /><br />
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/67c71933-792c-4e86-96bb-7cc02e1d064a)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/dfa4953d-0693-4b4e-af3f-85ccc491013f)
