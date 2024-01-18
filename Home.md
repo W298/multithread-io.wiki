@@ -1,6 +1,6 @@
 ## Overlapped IO Performance
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/876bc1c4-bbb5-4f5b-990b-70a6fcfe3743)
+![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5c8f821c-e106-48bb-a424-566540e52068)
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/a9ee8f7e-e575-4fab-9515-835175dcfed4)
 <img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43" width="500px" />  
