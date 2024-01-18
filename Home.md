@@ -47,6 +47,9 @@ Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 �
 | 1KiB   | 0.1 | 0.05 |
 | 512B   | 0.1 | 0.04 |
 
+파일 크기가 커질수록 ReadFile에 소요되는 시간이 지수함수적으로 증가한다.  
+CreateFile의 경우 파일 크기에 연관되어 있지 않다.
+
 ## Read Call Task and then Computation
 
 디스크를 최대한으로 사용하기 위해서는 어떻게 해야 할까?  
