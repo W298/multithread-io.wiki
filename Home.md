@@ -82,7 +82,7 @@ Total file size: 3.9GiB (100만개)
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/14ca858e-c7c7-4db7-9304-80f516636eaf)
 
-<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/209f3fdd-63a6-4774-88bf-40fa8bbcc594" height="600px" />
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/209f3fdd-63a6-4774-88bf-40fa8bbcc594" height="550px" />
 
 *<16쓰레드 - 4KiB 100만개, 3.9GiB>*
 
