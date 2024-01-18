@@ -223,13 +223,19 @@ Total file size: 33.332114 MiB
 (Rnc) 08 Thread (C) 12 Thread - 1495ms (6%) 472ms
 ```
 
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/768e09ab-3a4f-4ce3-9fcf-a173e7f75e57)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/01871645-9941-4998-bbc4-b9393ee286a2)  
 *24쓰레드 (Both)*
 
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/67c71933-792c-4e86-96bb-7cc02e1d064a)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/dfa4953d-0693-4b4e-af3f-85ccc491013f)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/512eca41-b327-4b9b-b636-ad3178da4a69)  
 *12/12 쓰레드*
 
 여러번 테스트를 진행해 보았는데, 12/12 가 가장 좋은 결과를 보였다.  
+총 시간동안 ReadFile Call이 적절히 분포되어 있어, 한번에 모든 Call을 보내는 것보다 Waiting 시간이 적어 유리하다.  
+CPU 사용률 또한 그냥 24쓰레드로 진행했을 때보다 더 좋은 결과를 보여주었다.
+
 이는 파일 구조, 사이즈, Compute Time 에 따라서 다른 결과를 보여줄 것이다.
 
 **또는 카운팅을 활용하여 번갈아 가면서 읽으면 ReadFile Call 이 상대적으로 느려지게 만들 수 있기 때문에 유리해진다.**
