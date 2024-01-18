@@ -19,7 +19,7 @@
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/aa0e7e9b-31ba-48b1-a606-09bfa375e66a)  
 *<512MB 40개, 20GiB (전체 Read 40364ms)>*
 
-![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/876bc1c4-bbb5-4f5b-990b-70a6fcfe3743)
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/876bc1c4-bbb5-4f5b-990b-70a6fcfe3743" width="1000px" />
 
 Overlapped IO가 더 빠른 성능을 보여주나, 이는 위와 같이 Read Call Task가 55ms 정도 걸려 실제 디스크 작업이 끊겨 생기는 오차로, 엄밀하게 Read 속도만 고려한다면 40364ms - 55ms * 40 = 38164ms 로 비슷한 결과를 보인다.
 
@@ -89,7 +89,7 @@ CreateFile Call 도 제한이 존재한다.
 디스크를 최대한으로 사용하기 위해서는 어떻게 해야 할까?  
 ReadFile Call 이 디스크가 읽는 속도보다 느린 간격으로 들어와 디스크가 놀지 않게끔 빠르게 보내주어야 한다. 항상 디스크 큐가 채워져 있어야 한다는 것이다.
 
-**그림으로 설명하기**
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/88071502-2b2f-455d-8d6d-9f0c750ce2d8" width="600px" />
 
 SSD 의 경우 워낙 읽는 속도가 빠르고, 병렬로 처리가 가능하기 때문에 ReadFile Call을 상당히 빠르게 보내주어야 Full-Load 를 기대할 수 있다.
 
