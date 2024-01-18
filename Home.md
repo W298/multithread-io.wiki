@@ -73,8 +73,10 @@ Total file size: 3.9GiB (100만개)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5348a920-07af-4480-997e-c15a2fbb2721)  
 *<싱글 쓰레드 - 4KiB 100만개, 3.9GiB>*
 
-처음의 ReadFile Call은 0.1ms 였으나, 시간이 지나면서 위와 같이 커널에 병목현상이 생겨 1.2ms로 증가하였다.  
+처음의 ReadFile Call은 `0.1ms` 였으나, 시간이 지나면서 위와 같이 커널에 병목현상이 생겨 `0.1ms -> 1.2ms`로 증가하였다.  
 이전 ReadFile Call을 커널이 처리하기 전에 너무 많이 Call이 되면서 Waiting이 발생하는 문제이다.
+
+보라색 부분이 Waiting이 걸려 진행이 안되고 있는 것이다.
 
 더욱 빠르게 ReadFile Call을 보내면 이러한 현상이 더 두드러지는데,
 
