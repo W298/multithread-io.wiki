@@ -329,3 +329,8 @@ Page Fault는 0.02ms ~ 0.09ms 정도로 대개 Read latency 보다 빠르다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/3b7db0de-6a8c-4c8f-a195-c005b237e0ff)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/b9b800d2-6952-4a0f-ae21-fed191537383)
+
+### Large File Size
+
+12985ms
+13217ms
