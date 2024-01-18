@@ -24,10 +24,10 @@ Overlapped IO가 더 빠른 성능을 보여주나, 이는 위와 같이 Read Ca
 
 <img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/876bc1c4-bbb5-4f5b-990b-70a6fcfe3743" width="1000px" />
 
-Overlapped IO를 사용하여 여러 파일을 겹쳐 Read를 수행해도 결국 거의 Read 자체 성능은 동일한 성능을 가진다는 것을 알 수 있다.
+Overlapped IO를 사용하여 여러 파일을 겹쳐 Read를 수행해도 결국 거의 Read 자체 성능은 동일한 성능을 가진다.  
 하지만 Overlapped IO 를 사용하면, Read Call Task의 실행시간에 영향을 받지 않고서 작업이 가능한 이점이 있다.
 
-하지만 Compute Time의 경우 결국 읽기가 끝난 후에 해야하기 때문에 결론적으로 이는 Overlapped IO의 이점을 살릴 수 없다고 볼 수 있다.
+하지만 읽은 파일을 Computing 하는 Task의 경우 결국 읽기가 끝나야 가능하기 때문에 결론적으로 이는 Overlapped IO의 이점을 살릴 수 없다.
 
 Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 시간을 이용하여 읽기 속도를 계산해 보면,  
 20 * 1024 MiB / 38.461s = 532 MiB/s 로 현재 SSD 최대 속도와 근접한 모습을 보인다.
