@@ -2,7 +2,7 @@
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/a9ee8f7e-e575-4fab-9515-835175dcfed4)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43)    
-*512MB 40개, 20GiB (전체 Read 38461ms)*
+*<512MB 40개, 20GiB (전체 Read 38461ms)>*
 
 위는 40개의 IO 요청이 겹친 예시이다.
 
@@ -11,12 +11,15 @@
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/c5614130-64ab-4589-afd8-bb17130d401b)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/aff60d15-391e-47d7-ba0a-6aa26a806b9e)  
-*512MB 40개, 20GiB (전체 Read 40364ms)*
+*<512MB 40개, 20GiB (전체 Read 40364ms)>*
 
 위는 40개의 IO 요청을 겹치지 않게 구성한 테스트이다.  
 겹쳐서 처리되지 않기 때문에 512MB 파일 1개만 Read 하는 데에 걸린 시간이 961.72ms 로, 짧아졌다.
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/aa0e7e9b-31ba-48b1-a606-09bfa375e66a)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/aa0e7e9b-31ba-48b1-a606-09bfa375e66a)  
+*<512MB 40개, 20GiB (전체 Read 40364ms)>*
+
+![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/876bc1c4-bbb5-4f5b-990b-70a6fcfe3743)
 
 Overlapped IO가 더 빠른 성능을 보여주나, 이는 위와 같이 Read Call Task가 55ms 정도 걸려 실제 디스크 작업이 끊겨 생기는 오차로, 엄밀하게 Read 속도만 고려한다면 40364ms - 55ms * 40 = 38164ms 로 비슷한 결과를 보인다.
 
@@ -58,7 +61,7 @@ CreateFile의 경우 파일 크기에 연관되어 있지 않다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ade2ea9a-56ff-41d8-8c4a-8632672bdf62)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5348a920-07af-4480-997e-c15a2fbb2721)  
-*싱글 쓰레드 - 4KiB 100만개, 3.9GiB*
+*<싱글 쓰레드 - 4KiB 100만개, 3.9GiB>*
 
 처음의 ReadFile Call은 0.1ms 였으나, 시간이 지나면서 위와 같이 커널에 병목현상이 생겨 1.2ms로 증가하였다.  
 이전 ReadFile Call을 커널이 처리하기 전에 너무 많이 Call이 되면서 Waiting이 발생하는 문제이다.
@@ -67,14 +70,14 @@ CreateFile의 경우 파일 크기에 연관되어 있지 않다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/14ca858e-c7c7-4db7-9304-80f516636eaf)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/209f3fdd-63a6-4774-88bf-40fa8bbcc594)  
-*16쓰레드 - 4KiB 100만개, 3.9GiB*
+*<16쓰레드 - 4KiB 100만개, 3.9GiB>*
 
 위와 같이 16쓰레드로 더욱 빠르게 ReadFile Call을 보내보았더니, ReadFile Call이 0.1ms -> 28ms 로 증가한 것을 확인할 수 있다.
 
 CreateFile Call 도 제한이 존재한다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/575e6012-ee49-4e94-a9e2-c2e77e188d2a)  
-*16쓰레드 - 4KiB 100만개, 3.9GiB*
+*<16쓰레드 - 4KiB 100만개, 3.9GiB>*
 
 위는 이전과 동일한 테스트인데, 초반에 ReadFile Call이 커지기 이전의 모습이다.  
 싱글쓰레드로 ReadFile Call을 했을 시에는 0.1ms가 걸렸으나, 멀티쓰레드로 Call 했을 시에는 위와 비슷한 이유로 0.7ms가 걸렸다.
