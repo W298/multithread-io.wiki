@@ -50,6 +50,21 @@ Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 �
 파일 크기가 커질수록 ReadFile에 소요되는 시간이 지수함수적으로 증가한다.  
 CreateFile의 경우 파일 크기에 연관되어 있지 않다.
 
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ade2ea9a-56ff-41d8-8c4a-8632672bdf62)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5348a920-07af-4480-997e-c15a2fbb2721)  
+*싱글 쓰레드 - 4KiB 100만개, 3.9GiB*
+
+처음의 ReadFile Call은 0.1ms 였으나, 시간이 지나면서 위와 같이 커널에 병목현상이 생겨 1.2ms로 증가하였다.  
+이전 ReadFile Call을 커널이 처리하기 전에 너무 많이 Call이 되면서 Waiting이 발생하는 문제이다.
+
+더욱 빠르게 ReadFile Call을 보내면 이러한 현상이 더 두드러지는데,
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/14ca858e-c7c7-4db7-9304-80f516636eaf)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/209f3fdd-63a6-4774-88bf-40fa8bbcc594)  
+*16쓰레드 - 4KiB 100만개, 3.9GiB*
+
+위와 같이 16쓰레드로 더욱 빠르게 ReadFile Call을 보내보았더니, ReadFile Call이 0.1ms -> 28ms 로 증가한 것을 확인할 수 있다.
+
 ## Read Call Task and then Computation
 
 디스크를 최대한으로 사용하기 위해서는 어떻게 해야 할까?  
