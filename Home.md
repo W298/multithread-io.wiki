@@ -65,6 +65,16 @@ CreateFile의 경우 파일 크기에 연관되어 있지 않다.
 
 위와 같이 16쓰레드로 더욱 빠르게 ReadFile Call을 보내보았더니, ReadFile Call이 0.1ms -> 28ms 로 증가한 것을 확인할 수 있다.
 
+CreateFile Call 도 제한이 존재한다.
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/575e6012-ee49-4e94-a9e2-c2e77e188d2a)  
+*16쓰레드 - 4KiB 100만개, 3.9GiB*
+
+위는 이전과 동일한 테스트인데, 초반에 ReadFile Call이 커지기 이전의 모습이다.  
+싱글쓰레드로 ReadFile Call을 했을 시에는 0.1ms가 걸렸으나, 멀티쓰레드로 Call 했을 시에는 위와 비슷한 이유로 0.7ms가 걸렸다.
+
+즉, ReadFile Call 보다는 아니지만, CreateFile Call 또한 단일 시간 당 처리할 수 있는 양의 한계가 있다고 볼 수 있다.
+
 ## Read Call Task and then Computation
 
 디스크를 최대한으로 사용하기 위해서는 어떻게 해야 할까?  
