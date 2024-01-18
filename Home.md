@@ -109,7 +109,7 @@ Total file size: 4999.639139 MiB (1만개)
 
 ![1](https://github.com/W298/MultithreadIOSimulator/assets/25034289/187ea86e-eb79-4e25-8c22-37c28ab34c37)
 ![2](https://github.com/W298/MultithreadIOSimulator/assets/25034289/8f92b6ef-064b-4371-ada2-76dc7e96f101)  
-*10000개, 5GB / 16쓰레드 (9382.308006 ms)*
+*<10000개, 5GB / 16쓰레드 (9382.308006 ms)>*
 
 위 그림을 보면 CPU 는 놀고, 디스크는 열심히 일하는 문제가 발생했음을 알 수 있다.
 
@@ -125,13 +125,13 @@ Computing 을 막 시작하는 때에는 처음에 Call을 보내 두었던 작�
 그러면 쓰레드가 놀지 않으면서 디스크가 Full-Load 되는 적정 쓰레드 개수가 존재하지 않을까?
 
 ![3](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5cf62793-a868-4b18-9f12-6ea17a0be9df)  
-*10000개, 5GB / 4쓰레드 (9377.736092 ms)*
+*<10000개, 5GB / 4쓰레드 (9377.736092 ms)>*
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/58985dac-b3a9-4048-a709-6a8b5fb60f88)  
-*10000개, 5GB / 2쓰레드 (9379.302979 ms)*
+*<10000개, 5GB / 2쓰레드 (9379.302979 ms)>*
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f7832d51-5afe-47c5-9832-ebfa460afd1c)  
-*10000개, 5GB / 1쓰레드 (9377.556801 ms)*
+*<10000개, 5GB / 1쓰레드 (9377.556801 ms)>*
 
 쓰레드 개수를 줄여 보았다. 쓰레드 개수를 줄여도 거의 동일하거나 심지어 약간 더 빠른 결과가 나왔다.  
 약간 빠른 이유는 context switch overhead 가 줄어들기 때문으로 볼 수 있을 것 같다.
@@ -163,7 +163,7 @@ Total file size: 33.332114 MiB
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/1d083ff2-fa73-4f04-9b58-45585e5c0d78)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e8ccfddf-f069-4578-af8c-db67b234339a)  
-*10000개, 33 MiB / 4쓰레드 (1844.8245ms)*
+*<10000개, 33 MiB / 4쓰레드 (1844.8245ms)>*
 
 파일 사이즈를 작게 잡았더니 CPU가 바쁘게 일하고 디스크가 노는 문제가 발생하였다.  
 이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 큐가 계속 비어 이런 문제가 발생하였다.  
@@ -172,7 +172,7 @@ Total file size: 33.332114 MiB
 그래서 쓰레드의 개수를 늘려 ReadFile Call을 빠르게 보낼 필요가 있다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f20fc613-bc57-42cb-a6c8-7e89f48150ec)  
-*10000개, 33 MiB / 16쓰레드 (607.7515ms)*
+*<10000개, 33 MiB / 16쓰레드 (607.7515ms)>*
 
 16쓰레드로 테스트해 보았는데 비약적인 성능 향상이 있었다. 이에는 두가지 이유가 있는데,
 1. 4쓰레드로 했을 때보다 ReadFile Call 완료 시간이 200ms 정도 빨라졌다.  
@@ -181,7 +181,7 @@ Total file size: 33.332114 MiB
 그러면 더 많은 쓰레드를 이용하면 더 많은 성능 향상을 기대할 수 있지 않을까?
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/48dba106-40b5-4c19-b720-784678eb34ea)  
-*10000개, 33 MiB / 32쓰레드 (542.4941ms)*
+*<10000개, 33 MiB / 32쓰레드 (542.4941ms)>*
 
 32쓰레드로 테스트해 보았는데, 이때는 비약적인 성능 향상이 있지는 않았다.
 
@@ -193,7 +193,7 @@ Total file size: 33.332114 MiB
 간단히 말하면 커널에서 병목 현상이 생긴 것이다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/a5d92bdf-31f4-49bd-b978-90dad5ba12e8)  
-*10000개, 33 MiB / 32쓰레드*
+*<10000개, 33 MiB / 32쓰레드>*
 
 실제로 위를 보면 쓰레드에 보라색으로 칠해진 곳에서 Waiting 을 하고 있다. CreateFile 을 바로 처리하지 못하고 기다리고 있는 것이다.  
 결국 단위 시간당 2배 만큼 Read Call Task 를 보냈으나, 이에 소요되는 시간이 1.2177ms 로 이전보다 (0.6461ms) 2배가 되면서  
@@ -236,14 +236,14 @@ Total file size: 33.332114 MiB
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/fba70d65-7b2e-4d43-9f7e-912acfc0e1d5)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/768e09ab-3a4f-4ce3-9fcf-a173e7f75e57)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/01871645-9941-4998-bbc4-b9393ee286a2)  
-*24쓰레드 (Both)*
+*<24쓰레드 (RnC)>*
 
 <br /><br />
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/67c71933-792c-4e86-96bb-7cc02e1d064a)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/dfa4953d-0693-4b4e-af3f-85ccc491013f)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/512eca41-b327-4b9b-b636-ad3178da4a69)  
-*12/12 쓰레드*
+*<12/12 쓰레드>*
 
 여러번 테스트를 진행해 보았는데, 12/12 가 가장 좋은 결과를 보였다.  
 총 시간동안 ReadFile Call이 적절히 분포되어 있어, 한번에 모든 Call을 보내는 것보다 Waiting 시간이 적어 유리하다.  
