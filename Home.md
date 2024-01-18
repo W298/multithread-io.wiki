@@ -263,7 +263,7 @@ Memory Mapped File은 Read 시간이 따로 존재하는 것이 아닌 해당 �
 기존에는 Pre-define 된 시간동안 Compute를 진행하는 것으로 했으나, MMAP은 순수히 Compute 하는 시간을 분리할 수 없기 때문에  
 파일 크기에 비례하는 작업을 수행하는 것으로 변경하였다.
 
-작업은 Check Sum을 구하는 코드로 구성하였다. 작업이 변경되었기 때문에 Optimal Role 비율도 달라졌을 것이다.
+작업은 Check Sum을 50번 구하는 코드로 구성하였다. 작업이 변경되었기 때문에 Optimal Role 비율도 달라졌을 것이다.
 
 ```
 [24쓰레드]
@@ -281,4 +281,28 @@ Memory Mapped File은 Read 시간이 따로 존재하는 것이 아닌 해당 �
 32쓰레드 - 337ms
 ```
 
-MMAP 으로 테스트해 보았는데, 24쓰레드에서 가장 좋은 값을 보였다. 동일 쓰레드 수로 비교해 보아도, MMAP이 일반적인 Read 방식보다 빠르다.
+MMAP 으로 테스트해 보았는데, 24쓰레드에서 가장 좋은 값을 보였다.  
+동일 쓰레드 수로 비교해 보아도, MMAP이 일반적인 Read 방식보다 빠르다.
+
+그 이유를 알아보기 위해 4KiB 1만개를 가지고 테스트해 보았다.
+
+1. ReadFile Call을 할 필요가 없다. 그러니 쓰레드 개수를 늘려 빠르게 작업해도 문제가 없다.  
+현재 Optimal 한 비율로 작업했을 때에도 크면 1.6ms 까지 나오기도 했다. 특히 큰 파일의 경우 더욱 유리할 것이다.
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/661ae125-6551-43fd-a8fb-366b8956dfd8)
+
+결국 기존 방법으로 Task를 수행하는 시간만 계산해 보면 0.635ms + 0.201ms = 0.836ms 정도이다.
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/8a67a32e-2841-4e5e-a2fd-186d617bfb76)
+
+MMAP을 사용하면 0.725ms 정도로 비슷하거나 조금 더 빠르다. 작업 간 전환이 없기 때문에 더욱 유리하다.
+
+2. Page fault 처리가 상당히 빠르다.
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/6088df3f-51c6-4ca9-bb39-04fb0b422133)
+
+Read Latency는 4KiB 기준으로 0.1ms 전후로 나온다.
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/51e6f088-760d-411e-aa83-c0e6dd2d25ee)
+
+Page Fault는 0.02ms ~ 0.09ms 정도로 대개 Read latency 보다 빠르다.
