@@ -3,6 +3,8 @@
 
 ## Overlapped IO Performance
 
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/876bc1c4-bbb5-4f5b-990b-70a6fcfe3743)
+
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/a9ee8f7e-e575-4fab-9515-835175dcfed4)
 <img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43" width="500px" />  
 *<512MB 40개, 20GiB (전체 Read 38461ms)>*
@@ -24,8 +26,6 @@
 
 Overlapped IO가 더 빠른 성능을 보여주나, 이는 위와 같이 Read Call Task가 `55ms` 정도 걸려 실제 디스크 작업이 끊겨 생기는 오차로,  
 엄밀하게 Read 속도만 고려한다면 `40364ms - 55ms * 40 = 38164ms` 로 비슷한 결과를 보인다.
-
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/876bc1c4-bbb5-4f5b-990b-70a6fcfe3743)
 
 Overlapped IO를 사용하여 여러 파일을 겹쳐 Read를 수행해도 결국 거의 Read 자체 성능은 동일한 성능을 가진다.  
 하지만 Overlapped IO 를 사용하면, Read Call Task의 실행시간에 영향을 받지 않고서 작업이 가능한 이점이 있다.
