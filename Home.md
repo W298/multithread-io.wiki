@@ -1,7 +1,7 @@
 ## Overlapped IO
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/a9ee8f7e-e575-4fab-9515-835175dcfed4)
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43)    
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43" width="500px" />  
 *<512MB 40개, 20GiB (전체 Read 38461ms)>*
 
 위는 40개의 IO 요청이 겹친 예시이다.
