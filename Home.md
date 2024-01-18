@@ -81,10 +81,12 @@ Total file size: 3.9GiB (100만개)
 더욱 빠르게 ReadFile Call을 보내면 이러한 현상이 더 두드러지는데,
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/14ca858e-c7c7-4db7-9304-80f516636eaf)
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/209f3fdd-63a6-4774-88bf-40fa8bbcc594)  
+
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/209f3fdd-63a6-4774-88bf-40fa8bbcc594" height="600px" />
+
 *<16쓰레드 - 4KiB 100만개, 3.9GiB>*
 
-위와 같이 16쓰레드로 더욱 빠르게 ReadFile Call을 보내보았더니, ReadFile Call이 0.1ms -> 28ms 로 증가한 것을 확인할 수 있다.
+위와 같이 16쓰레드로 더욱 빠르게 ReadFile Call을 보내보았더니, ReadFile Call이 `0.1ms -> 28ms` 로 증가한 것을 확인할 수 있다.
 
 CreateFile Call 도 제한이 존재한다.
 
