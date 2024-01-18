@@ -149,7 +149,7 @@ Computing 을 막 시작하는 때에는 초반에 쓰레드들이 보내두었�
 *<10000개, 5GB / 2쓰레드 (9379.302979 ms)>*
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f7832d51-5afe-47c5-9832-ebfa460afd1c)  
-*<10000개, 5GB / 1쓰레드 (9377.556801 ms)>*
+*<10000개, 5GB / 싱글쓰레드 (9377.556801 ms)>*
 
 쓰레드 개수를 줄여 보았다. 쓰레드 개수를 줄여도 거의 동일하거나 심지어 약간 더 빠른 결과가 나왔다.  
 약간 빠른 이유는 context switch overhead 가 줄어들기 때문으로 볼 수 있을 것 같다.
@@ -160,10 +160,12 @@ Computing 을 막 시작하는 때에는 초반에 쓰레드들이 보내두었�
 
 <img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/ed9c99d7-9a7f-4401-a7df-8522dd86d570" width="700px" />
 
-쓰레드 개수가 줄어들수록, 위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.
+쓰레드 개수가 줄어들수록, 위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.  
+4쓰레드 - `1820ms` / 2쓰레드 - `2222ms` / 싱글쓰레드 - `2970ms`
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9397ad9-7401-4254-80f1-117943bcbe66)
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/6bbe9c45-10bf-4fee-a1ac-64fdb77166c9)
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9397ad9-7401-4254-80f1-117943bcbe66" width="700px" />
+
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/6bbe9c45-10bf-4fee-a1ac-64fdb77166c9" width="700px" />
 
 하지만 위처럼 결국 마지막 파일이 처리되기 시작하는 시간이 같다. 마지막 파일의 읽기가 끝난 순간이 같다는 것이다.
 
