@@ -31,10 +31,20 @@ Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 �
 
 ## Read Call Task (CreateFile / ReadFile) Overhead
 
-1024MiB,
+| Size   | CF  | RF   |
+| ------ | --- | ---- |
+| 512MiB | 0.1 | 56   |
+| 128MiB | 0.1 | 15   |
+| 32MiB  | 0.1 | 4.3  |
+| 8MiB   | 0.1 | 0.97 |
+| 1MiB   | 0.1 | 0.15 |
+| 256KiB | 0.1 | 0.08 |
+| 64KiB  | 0.1 | 0.06 |
+| 16KiB  | 0.1 | 0.05 |
+| 4KiB   | 0.1 | 0.05 |
+| 1KiB   | 0.1 | 0.05 |
+| 512B   | 0.1 | 0.04 |
 
-512MiB, 번갈아 가면서 처리 시 - 55ms
-512MiB, 한번에 처리 시 - 55ms
 
 ## Read Call Task and then Computation
 
