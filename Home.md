@@ -211,6 +211,13 @@ Total file size: 33.332114 MiB
 
 ## Thread Role (Small File Size)
 
+```
+File distribution: EXP
+File size: 1024 ~ 1048576, Mean(4096), Variance(1048576)
+File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.390625 ms)
+Total file size: 33.332114 MiB
+```
+
 결국 Read Call Task를 빠르게 처리하는 데에는 한계에 부딪혔다. 그러면 결국 남은 것은 Compute Time 이다.  
 파일 사이즈가 큰 경우 Compute Time 이 큰 의미를 갖지는 못했으나, 파일 사이즈가 현재 상당히 작고 많기 때문에 Compute Time 이 중요하게 작용한다.
 
@@ -264,6 +271,15 @@ Memory Mapped File은 Read 시간이 따로 존재하는 것이 아닌 해당 �
 파일 크기에 비례하는 작업을 수행하는 것으로 변경하였다.
 
 작업은 Check Sum을 50번 구하는 코드로 구성하였다. 작업이 변경되었기 때문에 Optimal Role 비율도 달라졌을 것이다.
+
+### Small File Size
+
+```
+File distribution: EXP
+File size: 1024 ~ 1048576, Mean(4096), Variance(1048576)
+File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.390625 ms)
+Total file size: 33.332114 MiB
+```
 
 ```
 [24쓰레드]
