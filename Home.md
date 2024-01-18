@@ -97,14 +97,16 @@ Total file size: 3.9GiB (100만개)
 *<16쓰레드 - 4KiB 100만개, 3.9GiB>*
 
 위는 이전과 동일한 테스트인데, 초반에 ReadFile Call이 커지기 이전의 모습이다.  
-싱글쓰레드로 ReadFile Call을 했을 시에는 0.1ms가 걸렸으나, 멀티쓰레드로 Call 했을 시에는 위와 비슷한 이유로 0.7ms가 걸렸다.
+싱글쓰레드로 ReadFile Call을 했을 시에는 `0.1ms`가 걸렸으나, 멀티쓰레드로 Call 했을 시에는 위와 비슷한 이유로 `0.1ms -> 0.7ms`가 걸렸다.
 
 즉, ReadFile Call 보다는 아니지만, CreateFile Call 또한 단일 시간 당 처리할 수 있는 양의 한계가 있다고 볼 수 있다.
 
 ## Read Call Task and then Computation
 
-디스크를 최대한으로 사용하기 위해서는 어떻게 해야 할까?  
-ReadFile Call 이 디스크가 읽는 속도보다 느린 간격으로 들어와 디스크가 놀지 않게끔 빠르게 보내주어야 한다. 항상 디스크 큐가 채워져 있어야 한다는 것이다.
+디스크를 최대한으로 사용하기 위해서는 어떻게 해야 할까?
+
+ReadFile Call 이 디스크가 읽는 속도보다 빠른 간격으로 들어와 디스크가 놀지 않게끔 빠르게 보내주어야 한다.  
+항상 디스크 큐가 채워져 있고, 디스크가 지체없이 바로 다음 작업을 가져갈 수 있어야 한다.
 
 <img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/88071502-2b2f-455d-8d6d-9f0c750ce2d8" width="450px" />
 
