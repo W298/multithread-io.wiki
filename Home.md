@@ -199,6 +199,16 @@ Total file size: 33.332114 MiB
 결국 단위 시간당 2배 만큼 Read Call Task 를 보냈으나, 이에 소요되는 시간이 1.2177ms 로 이전보다 (0.6461ms) 2배가 되면서  
 성능 향상이 이루어지지 못한 것이다.
 
+### Summary
+
+만일 (디스크가 파일을 Read 하는 데 걸리는 시간) < (CPU 가 ReadFile Call 처리하는 데 걸리는 시간)  
+일 경우 Disk Queue 가 비어있는 순간이 많아져 Disk 가 놀고, CPU 만 바쁘게 일할 것이다.
+
+반대로 (디스크가 파일을 Read 하는 데 걸리는 시간) > (CPU 가 ReadFile Call 처리하는 데 걸리는 시간)  
+일 경우 CPU가 할 일이 없기 때문에 CPU 는 놀고, Disk 만 바쁘게 일할 것이다.
+
+따라서, 디스크가 파일을 Read 하는 데 걸리는 시간에 따라서 Thread 개수를 정하는 것이 Optimal 하다.
+
 ## Thread Role (Small File Size)
 
 결국 Read Call Task를 빠르게 처리하는 데에는 한계에 부딪혔다. 그러면 결국 남은 것은 Compute Time 이다.  
@@ -254,13 +264,3 @@ Memory Mapped File은 Read 시간이 따로 존재하는 것이 아닌 해당 �
 
 기존에는 Pre-define 된 시간동안 Compute를 진행하는 것으로 했으나, MMAP은 순수히 Compute 하는 시간을 분리할 수 없기 때문에  
 파일 크기에 비례하는 작업을 수행하는 것으로 변경하였다.
-
-## Summary
-
-만일 (디스크가 파일을 Read 하는 데 걸리는 시간) < (CPU 가 ReadFile Call 처리하는 데 걸리는 시간)  
-일 경우 Disk Queue 가 비어있는 순간이 많아져 Disk 가 놀고, CPU 만 바쁘게 일할 것이다.
-
-반대로 (디스크가 파일을 Read 하는 데 걸리는 시간) > (CPU 가 ReadFile Call 처리하는 데 걸리는 시간)  
-일 경우 CPU가 할 일이 없기 때문에 CPU 는 놀고, Disk 만 바쁘게 일할 것이다.
-
-따라서, 디스크가 파일을 Read 하는 데 걸리는 시간에 따라서 Thread 개수를 정하는 것이 Optimal 하다.
