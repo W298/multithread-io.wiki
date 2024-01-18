@@ -243,6 +243,18 @@ CPU 사용률 또한 그냥 24쓰레드로 진행했을 때보다 더 좋은 결
 
 **또는 카운팅을 활용하여 번갈아 가면서 읽으면 ReadFile Call 이 상대적으로 느려지게 만들 수 있기 때문에 유리해진다.**
 
+## System Call on Compute
+
+,,,
+
+## Memory Mapped File
+
+Memory Mapped File은 Read 시간이 따로 존재하는 것이 아닌 해당 페이지에 접근할 시에 Page Fault가 발생하여 로드된다.  
+그러므로 먼저 기존 ReadFile Call과의 비교를 위해서는, Compute Task를 수정해야 한다.
+
+기존에는 Pre-define 된 시간동안 Compute를 진행하는 것으로 했으나, MMAP은 순수히 Compute 하는 시간을 분리할 수 없기 때문에  
+파일 크기에 비례하는 작업을 수행하는 것으로 변경하였다.
+
 ## Summary
 
 만일 (디스크가 파일을 Read 하는 데 걸리는 시간) < (CPU 가 ReadFile Call 처리하는 데 걸리는 시간)  
