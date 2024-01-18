@@ -149,12 +149,8 @@ Computing 을 막 시작하는 때에는 처음에 Call을 보내 두었던 작�
 
 아무리 ReadFile Call 이 빨라졌다고 해도, 디스크가 처리하는 속도보다 더 빠른 속도로 ReadFile Call 이 들어오게 되어 겹치는 양이 해소가 되지 않기에 계속 Latency가 늘어나게 되고, 결과적으로 마지막 파일의 경우 꽤 빠르게 Call 요청이 들어왔음에도 불구하고 매우 느리게 처리된다.
 
-**겹치는거 그림으로 설명하기**
-
 이는 디스크의 읽기 속도 한계 때문에 발생하는 문제로, 해결은 사실상 불가능하다.  
 하지만 큰 파일의 부분만으로도 Computing 이 가능할 경우, 큰 파일을 작은 파일들로 나누어 처리하면 Computing 시작 시간을 단축시킬 수는 있다.
-
-**또는 ReadFile Call, Computing, ReadFile Call, Computing 과 같이 번갈아 가면서 처리해도 동일한 시간이 나올 걸요?**
 
 ### Small File Size (SSD)
 
