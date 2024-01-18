@@ -163,16 +163,16 @@ Computing 을 막 시작하는 때에는 초반에 쓰레드들이 보내두었�
 쓰레드 개수가 줄어들수록, 위처럼 실제로 ReadFile Call 이 끝나는 시간이 늦어진 것은 확실하다.  
 4쓰레드 - `1820ms` / 2쓰레드 - `2222ms` / 싱글쓰레드 - `2970ms`
 
-<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9397ad9-7401-4254-80f1-117943bcbe66" width="700px" />
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9397ad9-7401-4254-80f1-117943bcbe66" width="800px" />
 
-<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/6bbe9c45-10bf-4fee-a1ac-64fdb77166c9" width="700px" />
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/6bbe9c45-10bf-4fee-a1ac-64fdb77166c9" width="800px" />
 
 하지만 위처럼 결국 마지막 파일이 처리되기 시작하는 시간이 같다. 마지막 파일의 읽기가 끝난 순간이 같다는 것이다.
 
 아무리 ReadFile Call 이 빨라졌다고 해도, 디스크가 처리하는 속도보다 더 빠른 속도로 ReadFile Call 이 들어오게 되어 겹치는 양이 해소가 되지 않기에 계속 Latency가 늘어나게 되고, 결과적으로 마지막 파일의 경우 꽤 빠르게 Call 요청이 들어왔음에도 불구하고 매우 느리게 처리된다.
 
 이는 디스크의 읽기 속도 한계 때문에 발생하는 문제로, 해결은 사실상 불가능하다.  
-하지만 큰 파일의 부분만으로도 Computing 이 가능할 경우, 큰 파일을 작은 파일들로 나누어 처리하면 Computing 시작 시간을 단축시킬 수는 있다.
+하지만 큰 파일의 부분만으로도 Computing 이 가능할 경우, 큰 파일을 작게 나누어 처리하면 Computing 시작 시간을 단축시킬 수는 있다.
 
 ### Small File Size (SSD)
 
@@ -187,7 +187,8 @@ Total file size: 33.332114 MiB
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e8ccfddf-f069-4578-af8c-db67b234339a)  
 *<10000개, 33 MiB / 4쓰레드 (1844.8245ms)>*
 
-파일 사이즈를 작게 잡았더니 CPU가 바쁘게 일하고 디스크가 노는 문제가 발생하였다.  
+파일 사이즈를 작게 잡았더니 CPU가 바쁘게 일하고 디스크가 노는 문제가 발생하였다.
+
 이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 큐가 계속 비어 이런 문제가 발생하였다.  
 위에서 볼 수 있듯이 디스크 Operation이 드문드문 빠져있다.
 
@@ -197,7 +198,7 @@ Total file size: 33.332114 MiB
 *<10000개, 33 MiB / 16쓰레드 (607.7515ms)>*
 
 16쓰레드로 테스트해 보았는데 비약적인 성능 향상이 있었다. 이에는 두가지 이유가 있는데,
-1. 4쓰레드로 했을 때보다 ReadFile Call 완료 시간이 200ms 정도 빨라졌다.  
+1. 4쓰레드로 했을 때보다 ReadFile Call 완료 시간이 `200ms` 정도 빨라졌다.  
 2. 16쓰레드로 작업을 처리하니 4쓰레드로 처리하는 것보다 Compute Time을 단축시킬 수 있었다.
 
 그러면 더 많은 쓰레드를 이용하면 더 많은 성능 향상을 기대할 수 있지 않을까?
@@ -207,19 +208,19 @@ Total file size: 33.332114 MiB
 
 32쓰레드로 테스트해 보았는데, 이때는 비약적인 성능 향상이 있지는 않았다.
 
-그 이유를 분석해 보았더니, 뒤의 Compute 부분은 확실히 쓰레드가 많아 빠르게 처리되었지만,  
-앞의 ReadFile Call 이 완료되는 시간은 비슷하거나 오히려 더 느려졌다.
+그 이유를 분석해 보았더니, 뒤의 Compute 부분은 확실히 쓰레드가 많아 빠르게 처리되었지만, ReadFile Call 이 완료되는 시간은 비슷하거나 오히려 더 느려졌다.
 
 그 이유는 커널이 단위 시간 당 처리할 수 있는 Operation 에 한계가 있어, 아무리 빠르게 많이 CreateFile / ReadFile Call을 보내도  
-결국 커널이 이전 작업을 처리하기까지 쓰레드가 Waiting을 하기 때문에 성능 향상이 이루어지지 못한 것이다.  
+결국 커널이 이전 작업을 처리하기까지 쓰레드가 Waiting을 하기 때문에 성능 향상이 이루어지지 못한 것이다.
+
 간단히 말하면 커널에서 병목 현상이 생긴 것이다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/a5d92bdf-31f4-49bd-b978-90dad5ba12e8)  
 *<10000개, 33 MiB / 32쓰레드>*
 
-실제로 위를 보면 쓰레드에 보라색으로 칠해진 곳에서 Waiting 을 하고 있다. CreateFile 을 바로 처리하지 못하고 기다리고 있는 것이다.  
-결국 단위 시간당 2배 만큼 Read Call Task 를 보냈으나, 이에 소요되는 시간이 1.2177ms 로 이전보다 (0.6461ms) 2배가 되면서  
-성능 향상이 이루어지지 못한 것이다.
+실제로 위를 보면 쓰레드에 보라색으로 칠해진 곳에서 Waiting 을 하고 있다. CreateFile 을 바로 처리하지 못하고 기다리고 있는 것이다.
+
+결국 단위 시간당 2배 만큼 Read Call Task 를 보냈으나, 이에 소요되는 시간이 `1.2177ms` 로 이전보다 (`0.6461ms`) 2배가 되면서 성능 향상이 이루어지지 못한 것이다.
 
 ### Summary
 
@@ -229,7 +230,7 @@ Total file size: 33.332114 MiB
 반대로 (디스크가 파일을 Read 하는 데 걸리는 시간) > (CPU 가 ReadFile Call 처리하는 데 걸리는 시간)  
 일 경우 CPU가 할 일이 없기 때문에 CPU 는 놀고, Disk 만 바쁘게 일할 것이다.
 
-따라서, 디스크가 파일을 Read 하는 데 걸리는 시간에 따라서 Thread 개수를 정하는 것이 Optimal 하다.
+따라서, 디스크가 파일을 Read 하는 데 걸리는 시간에 따라서 Thread 개수, ReadFile Call 타이밍을 정하는 것이 Optimal 하다.
 
 ## Thread Role (Small File Size)
 
