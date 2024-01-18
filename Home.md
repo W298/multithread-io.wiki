@@ -92,7 +92,8 @@ Total file size: 3.9GiB (100만개)
 
 #### CreateFile Call
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/575e6012-ee49-4e94-a9e2-c2e77e188d2a)  
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/575e6012-ee49-4e94-a9e2-c2e77e188d2a" height="550px" />
+
 *<16쓰레드 - 4KiB 100만개, 3.9GiB>*
 
 위는 이전과 동일한 테스트인데, 초반에 ReadFile Call이 커지기 이전의 모습이다.  
