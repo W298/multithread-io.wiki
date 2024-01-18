@@ -25,7 +25,7 @@
 Overlapped IO가 더 빠른 성능을 보여주나, 이는 위와 같이 Read Call Task가 `55ms` 정도 걸려 실제 디스크 작업이 끊겨 생기는 오차로,  
 엄밀하게 Read 속도만 고려한다면 `40364ms - 55ms * 40 = 38164ms` 로 비슷한 결과를 보인다.
 
-<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/876bc1c4-bbb5-4f5b-990b-70a6fcfe3743" width="1000px" />
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/876bc1c4-bbb5-4f5b-990b-70a6fcfe3743)
 
 Overlapped IO를 사용하여 여러 파일을 겹쳐 Read를 수행해도 결국 거의 Read 자체 성능은 동일한 성능을 가진다.  
 하지만 Overlapped IO 를 사용하면, Read Call Task의 실행시간에 영향을 받지 않고서 작업이 가능한 이점이 있다.
@@ -44,7 +44,11 @@ File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.3906
 Total file size: 3.9GiB (100만개)
 ```
 
+### File Size
+
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/4c1dd9b0-2d5e-49cc-ab13-daaf33aa8f33)
+
+빨간색이 ReadFile Call, 파란색이 CreateFile Call 이다. 테스트는 싱글쓰레드에서 진행하였다.
 
 | Size   | CF  | RF   |
 | ------ | --- | ---- |
@@ -62,6 +66,8 @@ Total file size: 3.9GiB (100만개)
 
 파일 크기가 커질수록 ReadFile에 소요되는 시간이 지수함수적으로 증가한다.  
 CreateFile의 경우 파일 크기에 연관되어 있지 않다.
+
+### File Count
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ade2ea9a-56ff-41d8-8c4a-8632672bdf62)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5348a920-07af-4480-997e-c15a2fbb2721)  
