@@ -112,9 +112,9 @@ SSD 의 경우 워낙 읽는 속도가 빠르고, 병렬로 처리가 가능하�
 최대한 빠르게 큐를 채워주기 위해서는, ReadFile Call을 빠르게 전부 먼저 보내고 그 다음에 Compute 작업을 해야 한다.  
 ReadFile Call을 빠르게 보내기 위해서는 쓰레드 개수를 늘리면 되고, Compute 이전에 전부 Call을 보내버리면 된다.
 
-결과는 파일의 사이즈에 따라서 상이하게 나뉜다.
+결과는 파일의 사이즈에 따라서 나뉜다.
 
-### Large File Size (SSD)
+### Large File Size
 
 ```
 File distribution: EXP
@@ -123,7 +123,7 @@ File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.3906
 Total file size: 4999.639139 MiB (1만개)
 ```
 
-![1](https://github.com/W298/MultithreadIOSimulator/assets/25034289/187ea86e-eb79-4e25-8c22-37c28ab34c37)
+![Frame 1](https://github.com/W298/MultithreadIOSimulator/assets/25034289/877d7980-50a1-4bf2-b5d3-e85276f4d293)
 ![2](https://github.com/W298/MultithreadIOSimulator/assets/25034289/8f92b6ef-064b-4371-ada2-76dc7e96f101)  
 *<10000개, 5GB / 16쓰레드 (9382.308006 ms)>*
 
