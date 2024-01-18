@@ -1,6 +1,3 @@
-- [1. Overlapped IO Performance](#Overlapped-IO)
-- [2. Read Call Task Overhead](#Read-Call-Task-Overhead)
-
 ## Overlapped IO Performance
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/876bc1c4-bbb5-4f5b-990b-70a6fcfe3743)
@@ -101,7 +98,7 @@ Total file size: 3.9GiB (100만개)
 
 즉, ReadFile Call 보다는 아니지만, CreateFile Call 또한 단일 시간 당 처리할 수 있는 양의 한계가 있다고 볼 수 있다.
 
-## Read Call Task and then Computation
+## Read Call Task -> Compute Task
 
 디스크를 최대한으로 사용하기 위해서는 어떻게 해야 할까?
 
@@ -112,8 +109,8 @@ ReadFile Call 이 디스크가 읽는 속도보다 빠른 간격으로 들어와
 
 SSD 의 경우 워낙 읽는 속도가 빠르고, 병렬로 처리가 가능하기 때문에 ReadFile Call을 상당히 빠르게 보내주어야 Full-Load 를 기대할 수 있다.
 
-그럼 SSD에서 Overlapped IO 사용 시에 ReadFile Call을 무조건 빠르게 보내는 것이 유리할까?  
-ReadFile Call을 빠르게 보내기 위해서는 Thread 개수를 늘리면 되고, Compute 이전에 전부 Call을 보내버리면 된다.
+최대한 빠르게 큐를 채워주기 위해서는, ReadFile Call을 빠르게 전부 먼저 보내고 그 다음에 Compute 작업을 해야 한다.  
+ReadFile Call을 빠르게 보내기 위해서는 쓰레드 개수를 늘리면 되고, Compute 이전에 전부 Call을 보내버리면 된다.
 
 결과는 파일의 사이즈에 따라서 상이하게 나뉜다.
 
