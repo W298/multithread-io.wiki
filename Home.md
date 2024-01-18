@@ -29,7 +29,12 @@ Overlapped IO를 사용하여 여러 파일을 겹쳐 Read를 수행해도 결�
 Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 시간을 이용하여 읽기 속도를 계산해 보면,  
 20 * 1024 MiB / 38.461s = 532 MiB/s 로 현재 SSD 최대 속도와 근접한 모습을 보인다.
 
-## Read Call Task Overhead
+## Read Call Task (CreateFile / ReadFile) Overhead
+
+1024MiB,
+
+512MiB, 번갈아 가면서 처리 시 - 55ms
+512MiB, 한번에 처리 시 - 55ms
 
 ## Read Call Task and then Computation
 
