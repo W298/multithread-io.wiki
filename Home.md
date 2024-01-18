@@ -154,7 +154,8 @@ Computing 을 막 시작하는 때에는 초반에 쓰레드들이 보내두었�
 쓰레드 개수를 줄여 보았다. 쓰레드 개수를 줄여도 거의 동일하거나 심지어 약간 더 빠른 결과가 나왔다.  
 약간 빠른 이유는 context switch overhead 가 줄어들기 때문으로 볼 수 있을 것 같다.
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/4df08165-e689-4616-a6bf-f1d3259b0915)
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/4df08165-e689-4616-a6bf-f1d3259b0915" width="700px" />
+
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/de57947d-8128-4240-8a07-c29dcb7159eb)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/ed9c99d7-9a7f-4401-a7df-8522dd86d570)
 
