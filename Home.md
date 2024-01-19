@@ -525,6 +525,8 @@ Total file size: 3.44GiB (100만개)
 
 ![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/259ed900-a018-4707-96b5-ff2a6879622f)
 
+![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/19a65b02-f062-4917-b5e8-fa2b4d945f38)
+
 ### File Size
 
 - 파일 사이즈가 page size 보다 작은 경우, Memory Mapped File을 사용하는 것이 최적이다.
