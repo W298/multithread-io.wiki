@@ -497,6 +497,28 @@ ReadFile의 Optimal 조합인 12/12쓰레드로 테스트한 결과보다 더 �
 1. 파일의 사이즈가 page size보다 작거나 같기 때문에 page fault 간의 Gap이 없고,
 2. 파일의 개수가 매우 많아도 ReadFile Call을 보낼 필요가 없으므로 병목도 생기지 않아 MMAP이 유리한 결과를 보여주는 것으로 해석할 수 있다.
 
+### General File Set
+
+```
+File distribution: EXP
+File size: 1024 ~ 1048576, Mean(4096), Variance(1048576)
+File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.390625 ms)
+Total file size: 3.44GiB (100만개)
+```
+
+```
+[READFILE]
+
+```
+
+```
+[MMAP]
+8쓰레드 - 54847ms
+16쓰레드 - 33253ms
+24쓰레드 - 27761ms
+36쓰레드 - 28814ms
+```
+
 ## Summary
 
 ### File Size
