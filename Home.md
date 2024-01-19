@@ -224,13 +224,13 @@ Total file size: 33.332114 MiB
 
 ### Summary
 
-결론적으로,  
+결론적으로,
+
 파일 사이즈가 충분히 큰 경우에는 쓰레드 개수가 큰 의미를 부여하지 못하기 때문에, 오히려 쓰레드 개수를 줄여 자원을 절약하는 것이 이득이다.  
 
-파일 사이즈가 충분히 작은 경우에는 쓰레드 개수를 늘려 디스크가 놀지 않고 작업하게 하여 시간을 단축시킬 수 있으나,  
-커널에 병목 현상이 생길 수 있으므로 이는 한계가 존재한다.
+파일 사이즈가 충분히 작은 경우에는 쓰레드 개수를 늘려 디스크가 놀지 않고 작업하게 하여 시간을 단축시킬 수 있으나, 커널에 병목 현상이 생길 수 있으므로 이는 한계가 존재한다.
 
-따라서, 디스크가 파일을 Read 하는 데 걸리는 시간에 따라서 쓰레드 개수, Role을 정하는 것이 Optimal 하다.
+따라서, 디스크가 파일을 Read 하는 데 걸리는 시간에 따라서 쓰레드 개수, ReadFile Call 타이밍을 정하는 것이 Optimal 하다.
 
 ## Thread Role (Small File Size)
 
@@ -248,20 +248,29 @@ Total file size: 33.332114 MiB
 나머지 쓰레드는 전부 Compute Task Role로 설정하면 더 좋은 결과를 얻을 수 있지 않을까?
 
 ```
-%는 전체 Read Call Task 에서 I/O (보라색) 이 차지하는 비율이다.
-32 Thread - 1434ms (49%) 527ms
-24 Thread - 1420ms (36%) 524ms
-16 Thread - 1438ms (22%) 602ms
-15 Thread - 1443ms (19%) 622ms
-14 Thread - 1451ms (16%) 675ms
-12 Thread - 1461ms (12%) 736ms
-08 Thread - 1525ms (6%)  1018ms
-
-(RnC) 12 Thread (C) 20 Thread - 1630ms (10%) 471ms
-(Rnc) 12 Thread (C) 16 Thread - 1612ms (10%) 450ms
-(Rnc) 12 Thread (C) 12 Thread - 1614ms (10%) 439ms
-(Rnc) 08 Thread (C) 12 Thread - 1495ms (6%) 472ms
+            Read Call Ends  Waiting   Elapsed time
+32 Thread - 434ms           (49%)     527ms
+24 Thread - 420ms           (36%)     524ms
+16 Thread - 438ms           (22%)     602ms
+15 Thread - 443ms           (19%)     622ms
+14 Thread - 451ms           (16%)     675ms
+12 Thread - 461ms           (12%)     736ms
+08 Thread - 525ms           (6%)      1018ms
 ```
+
+12 ~ 14쓰레드일 때가 Waiting 비율이 높지 않으면서 적절한 실행시간을 가진다.
+
+```
+(RnC) 12 Thread (C) 20 Thread - 430ms    (10%)    471ms
+(Rnc) 12 Thread (C) 16 Thread - 412ms    (10%)    450ms
+(Rnc) 12 Thread (C) 12 Thread - 414ms    (10%)    439ms
+(Rnc) 08 Thread (C) 12 Thread - 455ms    (6%)     472ms
+```
+
+RnC = 기존 방식 (Read and Compute)  
+C = Compute 만 하는 쓰레드
+
+Read Call Task가 끝나는 시간이 느려졌지만, 그만큼 Read Call이 전체적으로 잘 분포되었다는 것으로 병목 현상이 어느정도 해결되었음을 알 수 있다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/fba70d65-7b2e-4d43-9f7e-912acfc0e1d5)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/768e09ab-3a4f-4ce3-9fcf-a173e7f75e57)
@@ -273,7 +282,7 @@ Total file size: 33.332114 MiB
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/67c71933-792c-4e86-96bb-7cc02e1d064a)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/dfa4953d-0693-4b4e-af3f-85ccc491013f)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/512eca41-b327-4b9b-b636-ad3178da4a69)  
-*<12/12 쓰레드>*
+*<12 (Rnc) / 12(C) 쓰레드>*
 
 여러번 테스트를 진행해 보았는데, 12/12 가 가장 좋은 결과를 보였다.  
 총 시간동안 ReadFile Call이 적절히 분포되어 있어, 한번에 모든 Call을 보내는 것보다 Waiting 시간이 적어 유리하다.  
@@ -305,7 +314,7 @@ Total file size: 33.332114 MiB
 ```
 
 ```
-[24쓰레드]
+[READFILE]
 12/12 - 387ms
 9/15 - 355ms
 8/16 - 365ms
@@ -325,25 +334,28 @@ MMAP 으로 테스트해 보았는데, 24쓰레드에서 가장 좋은 값을 �
 
 그 이유를 알아보기 위해 4KiB 1만개를 가지고 테스트해 보았다.
 
-**1. ReadFile Call을 할 필요가 없다. 기존 방식 중 Optimal 한 비율로 작업했을 때에도 크면 1.6ms 까지 나오기도 했다. 이 수치를 절약할 수 있다.**
+**1. ReadFile Call을 할 필요가 없다.**
+
+기존 방식 중 Optimal 한 비율로 작업했을 때에도 크면 `1.6ms` 까지 나오기도 했다. 이 수치를 절약할 수 있다.  
+그러므로 파일의 개수가 매우 많아질 경우 *매우* 유리해질 가능성이 높다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/661ae125-6551-43fd-a8fb-366b8956dfd8)
 
-결국 기존 방법으로 Task를 수행하는 시간만 계산해 보면 0.635ms + 0.201ms = 0.836ms 정도이다.
+기존 방법으로 Task를 수행하는 시간만 계산해 보면 `0.635ms + 0.201ms = 0.836ms` 정도이다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/8a67a32e-2841-4e5e-a2fd-186d617bfb76)
 
-MMAP을 사용하면 0.725ms 정도로 비슷하거나 조금 더 빠르다. 작업 간 전환이 없기 때문에 더욱 유리하다.
+MMAP을 사용하면 전체 Task를 수행하는 시간이 `0.725ms` 정도로 비슷하거나 조금 더 빠르다. 작업 간 전환이 없기 때문에 더욱 유리하다.
 
-**2. Page fault 처리가 상당히 빠르다.**
+**2. Page fault 처리가 꽤 빠르다.**
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/6088df3f-51c6-4ca9-bb39-04fb0b422133)
 
-Read Latency는 4KiB 기준으로 0.1ms 전후로 나온다.
+Read Latency는 4KiB 기준으로 `0.1ms` 전후로 나온다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/51e6f088-760d-411e-aa83-c0e6dd2d25ee)
 
-Page Fault는 0.02ms ~ 0.09ms 정도로 대개 Read latency 보다 빠르다.
+Page Fault는 `0.02ms ~ 0.09ms` 정도로 대개 Read latency 보다 빠르다.
 
 **3. 매커니즘이 간단하다.**
 
@@ -412,7 +424,7 @@ Page의 크기 (16KiB) 만큼 잘려서 page fault가 발생하게 된다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f6e183f6-0760-48f6-b6ba-db74fa6fb166)
 
-또한 Gap이 작업이 진행되면서 점점 커지기 때문에 512MiB의 경우 Gap 하나가 최대 0.7ms가 된다.  
+또한 Gap이 작업이 진행되면서 점점 커지기 때문에 512MiB의 경우 Gap 하나가 최대 `0.7ms`가 된다.  
 즉, 싱글쓰레드로 작업할 경우 page size 와 같은 크기의 파일을 Memory Mapped File로 가져올 때가 Optimal하다.
 
 멀티쓰레드로 작업할 경우 이러한 고민을 좀 덜 수 있는데,
@@ -423,3 +435,9 @@ Page의 크기 (16KiB) 만큼 잘려서 page fault가 발생하게 된다.
 위와 같이 Gap을 매울 수 있기 때문에, MMAP을 사용한 처리는 멀티쓰레드가 유리하다.
 
 ### Massive File Count
+
+위 결과들을 종합해 보면,
+
+파일의 사이즈가 page size보다 작거나 같고, (page size보다 크면 Gap이 생기기 때문)  
+파일의 개수가 매우 많을수록 (ReadFile Call을 보낼 필요가 없고, 그러므로 병목도 생기지 않음)  
+MMAP이 *매우* 유리할 것을 예상할 수 있다.
