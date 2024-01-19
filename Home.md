@@ -396,6 +396,25 @@ Overlapped IO와는 달리 MMAP은 처리 도중 page fault가 발생하기 때�
 
 32MiB
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/33169a71-d3fc-4a7e-a86a-0935cad4bdc6)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/0225ddea-7d03-4924-a8df-31d5825d2e6c)
 
-64KiB / 16KiB / 4KiB
+256KiB / 64KiB / 16KiB / 4KiB
+
+Page의 크기 (16KiB) 만큼 잘려서 page fault가 발생하게 된다.  
+중간 중간 잘리는 것이 생각보다 커 보이지 않을 수 있으나, %로 계산을 해보면...
+
+```
+64KiB 14%
+256KiB 16%
+1MiB 14.7%
+8MiB 26%
+32MiB 29%
+```
+
+상당한 시간을 차지하고 있음을 알 수 있다.
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f6e183f6-0760-48f6-b6ba-db74fa6fb166)
+
+또한 Gap이 작업이 진행되면서 점점 커지기 때문에 512MiB의 경우 Gap 하나가 최대 0.7ms가 된다.
+
+즉, page size 와 같은 크기의 파일을 Memory Mapped File로 가져올 때가 Optimal이다.
