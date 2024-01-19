@@ -460,3 +460,4 @@ Total file size: 3.9GiB (100만개)
 
 READFILE (16쓰레드) - 1602226ms (1602초)
 MMAP (16쓰레드) - 36059ms (36초)
+MMAP (24쓰레드)
