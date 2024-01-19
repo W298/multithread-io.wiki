@@ -135,7 +135,8 @@ Total file size: 4999.639139 MiB (1만개)
 
 파일의 크기가 상당히 큰 경우,  
 아무리 SSD가 빠르다고 해도 ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간이 소비되기 때문에  
-후반으로 가면 파일이 다 읽혀지기를 기다리기에 Computing 작업간의 Gap이 생기게 된다.  
+후반으로 가면 파일이 다 읽혀지기를 기다리기에 Computing 작업간의 Gap이 생기게 된다.
+
 파일 크기가 크면 클수록 이 Gap이 더 커지게 된다.
 
 <img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/0456facc-b334-415d-a2d7-9a144d0f65de" height="350px" />
@@ -145,7 +146,8 @@ ReadFile Call은 빠르게 보내졌으나, 결국 디스크가 파일을 읽는
 Computing 을 막 시작하는 때에는 초반에 쓰레드들이 보내두었던 Call이 쌓여있어 이를 처리하느라 바쁘게 일한다.  
 하지만 이후에는 겹치는 IO로 인해서 Latency가 높아지고, 결국 파일이 읽혀야 처리가 가능하기에 Gap이 생기게 되어 쓰레드가 놀게 된다.
 
-그러므로 무작정 ReadFile Call을 쓰레드를 늘려서 빠르게 보내 봤자, 큰 파일에서는 일정시간 이후 쓰레드가 놀아버리는 문제가 발생한다.  
+그러므로 무작정 ReadFile Call을 쓰레드를 늘려서 빠르게 보내 봤자, 큰 파일에서는 일정시간 이후 쓰레드가 놀아버리는 문제가 발생한다.
+
 그러면 쓰레드가 놀지 않으면서 디스크가 Full-Load 되는 적정 쓰레드 개수가 존재하지 않을까?
 
 ![3](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5cf62793-a868-4b18-9f12-6ea17a0be9df)  
@@ -177,7 +179,8 @@ Computing 을 막 시작하는 때에는 초반에 쓰레드들이 보내두었�
 
 아무리 ReadFile Call 이 빨라졌다고 해도, 디스크가 처리하는 속도보다 더 빠른 속도로 ReadFile Call 이 들어오게 되어 겹치는 양이 해소가 되지 않기에 계속 Latency가 늘어나게 되고, 결과적으로 마지막 파일의 경우 꽤 빠르게 Call 요청이 들어왔음에도 불구하고 매우 느리게 처리된다.
 
-이는 디스크의 읽기 속도 한계 때문에 발생하는 문제로, 해결은 사실상 불가능하다.  
+이는 디스크의 읽기 속도 한계 때문에 발생하는 문제로, 해결은 사실상 불가능하다.
+
 하지만 큰 파일의 부분만으로도 Computing 이 가능할 경우, 큰 파일을 작게 나누어 처리하면 Computing 시작 시간을 단축시킬 수는 있다.
 
 ### Small File Size
@@ -195,7 +198,7 @@ Total file size: 33.332114 MiB (1만개)
 
 파일 사이즈를 작게 잡았더니 CPU가 바쁘게 일하고 디스크가 노는 문제가 발생하였다.
 
-이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 큐가 계속 비어 이런 문제가 발생하였다.  
+이번에는 CPU가 ReadFile Call 하는 속도가 디스크가 읽는 속도를 따라잡지 못하여 디스크 큐가 계속 비는 문제가 발생하였다.  
 위에서 볼 수 있듯이 디스크 Operation이 드문드문 빠져있다.
 
 그래서 쓰레드의 개수를 늘려 ReadFile Call을 빠르게 보낼 필요가 있다.
@@ -216,7 +219,7 @@ Total file size: 33.332114 MiB (1만개)
 
 그 이유를 분석해 보았더니, 뒤의 Compute 부분은 확실히 쓰레드가 많아 빠르게 처리되었지만, ReadFile Call 이 완료되는 시간은 비슷하거나 오히려 더 느려졌다.
 
-그 이유는 커널이 단위 시간 당 처리할 수 있는 Operation 에 한계가 있어, 아무리 빠르게 많이 CreateFile / ReadFile Call을 보내도  
+그 이유는 커널이 단위 시간 당 처리할 수 있는 Operation 에 한계가 있어, 아무리 빠르게 많이 CreateFile / ReadFile을 보내도  
 결국 커널이 이전 작업을 처리하기까지 쓰레드가 Waiting을 하기 때문에 성능 향상이 이루어지지 못한 것이다.
 
 간단히 말하면 커널에서 병목 현상이 생긴 것이다.
@@ -271,10 +274,10 @@ Total file size: 33.332114 MiB (1만개)
 (Rnc) 12 Thread (C) 16 Thread - 412ms    (10%)    450ms
 (Rnc) 12 Thread (C) 12 Thread - 414ms    (10%)    439ms
 (Rnc) 08 Thread (C) 12 Thread - 455ms    (6%)     472ms
-```
 
 RnC = 기존 방식 (Read and Compute)  
 C = Compute 만 하는 쓰레드
+```
 
 Read Call Task가 끝나는 시간이 느려졌지만, 그만큼 Read Call이 전체적으로 잘 분포되었다는 것으로 병목 현상이 어느정도 해결되었음을 알 수 있다.
 
@@ -282,8 +285,6 @@ Read Call Task가 끝나는 시간이 느려졌지만, 그만큼 Read Call이 �
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/768e09ab-3a4f-4ce3-9fcf-a173e7f75e57)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/01871645-9941-4998-bbc4-b9393ee286a2)  
 *<24쓰레드 (RnC)>*
-
-<br /><br />
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/67c71933-792c-4e86-96bb-7cc02e1d064a)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/dfa4953d-0693-4b4e-af3f-85ccc491013f)
@@ -301,8 +302,8 @@ CPU 사용률 또한 그냥 24쓰레드로 진행했을 때보다 더 좋은 결
 Memory Mapped File은 Read 시간이 따로 존재하는 것이 아닌 해당 페이지에 접근할 시에 Page Fault가 발생하여 로드된다.  
 그러므로 먼저 기존 ReadFile Call과의 비교를 위해서는, Compute Task를 수정해야 한다.
 
-기존에는 Pre-define 된 시간동안 Compute를 진행하는 것으로 했으나, MMAP은 순수히 Compute 하는 시간을 분리할 수 없기 때문에  
-파일 크기에 비례하는 작업을 수행하는 것으로 변경하였다.
+기존에는 Pre-define 된 시간동안 Compute를 진행하는 것으로 했으나,  
+MMAP은 순수히 Compute 하는 시간을 분리할 수 없기 때문에 파일 크기에 비례하는 작업을 수행하는 것으로 변경하였다.
 
 작업은 Check Sum을 50번 구하는 코드로 구성하였다. 작업이 변경되었기 때문에 Optimal Role 비율도 달라졌을 것이다.
 
