@@ -388,21 +388,23 @@ Overlapped IO와는 달리 MMAP은 처리 도중 page fault가 발생하기 때�
 그래서 오히려 MMAP으로 처리하는 것이 느린 결과를 보였다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/3c2d4253-433d-4201-9a7e-a2f67729f5fe)  
-*<24쓰레드 - Read (9383.28ms)>*
+*<24쓰레드 - READFILE (9383.28ms)>*
 
 ```
-9380.02ms 16
-9377.42ms 8
-9378.26ms 4
+[READFILE]
+16쓰레드 - 9380.02ms
+8쓰레드 - 9377.42ms
+4쓰레드 - 9378.26ms 
 ```
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/10d7dcdf-6f3a-4ece-99bc-dbbcac321015)  
 *<24쓰레드 - MMAP (9455.10ms)>*
 
 ```
-9464.34ms 32
-9460.73ms 16
-9512.90ms 8
+[MMAP]
+32쓰레드 - 9464.34ms 
+16쓰레드 - 9460.73ms 
+8쓰레드 - 9512.90ms 
 ```
 
 ### Page fault and File Size
