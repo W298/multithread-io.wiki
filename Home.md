@@ -491,6 +491,5 @@ Memory Mapped File로 테스트한 결과는 위와 같이 균일한 Task time�
 
 이러한 결과가 나온 이유는,
 
-파일의 사이즈가 page size보다 작거나 같고, (page size보다 크면 Gap이 생기기 때문)  
-파일의 개수가 매우 많을수록 (ReadFile Call을 보낼 필요가 없고, 그러므로 병목도 생기지 않음)  
-MMAP이 유리하다.
+파일의 사이즈가 page size보다 작거나 같기 때문에 page fault 간의 Gap이 없고,
+파일의 개수가 매우 많아도 ReadFile Call을 보낼 필요가 없으므로 병목도 생기지 않아 MMAP이 유리하다.
