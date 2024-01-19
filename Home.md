@@ -96,7 +96,8 @@ CreateFile의 경우 파일 크기에 연관되어 있지 않다.
 *<16쓰레드 - 4KiB 100만개, 3.9GiB>*
 
 위는 이전과 동일한 테스트인데, 초반에 ReadFile Call이 커지기 이전의 모습이다.  
-싱글쓰레드로 ReadFile Call을 했을 시에는 `0.1ms`가 걸렸으나, 멀티쓰레드로 Call 했을 시에는 위와 비슷한 이유로 `0.1ms -> 0.7ms`가 걸렸다.
+싱글쓰레드로 ReadFile Call을 했을 시에는 `0.1ms`가 걸렸으나,  
+멀티쓰레드로 Call 했을 시에는 위와 비슷한 이유로 `0.1ms -> 0.7ms`가 걸렸다.
 
 즉, **ReadFile Call 보다는 아니지만**, CreateFile Call 또한 단일 시간 당 처리할 수 있는 양의 한계가 있다고 볼 수 있다.
 
@@ -109,7 +110,8 @@ ReadFile Call 이 디스크가 읽는 속도보다 빠른 간격으로 들어와
 
 <img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/88071502-2b2f-455d-8d6d-9f0c750ce2d8" width="450px" />
 
-SSD 의 경우 워낙 읽는 속도가 빠르고, 병렬로 처리가 가능하기 때문에 ReadFile Call을 상당히 빠르게 보내주어야 Full-Load 를 기대할 수 있다.
+SSD 의 경우 워낙 읽는 속도가 빠르고, 병렬로 처리가 가능하기 때문에  
+ReadFile Call을 상당히 빠르게 보내주어야 Full-Load 를 기대할 수 있다.
 
 최대한 빠르게 큐를 채워주기 위해서는, ReadFile Call을 빠르게 전부 먼저 보내고 그 다음에 Compute 작업을 해야 한다.  
 ReadFile Call을 빠르게 보내기 위해서는 쓰레드 개수를 늘리면 되고, Compute 이전에 전부 Call을 보내버리면 된다.
@@ -131,8 +133,10 @@ Total file size: 4999.639139 MiB (1만개)
 
 위 그림을 보면 CPU 는 놀고, 디스크는 열심히 일하는 문제가 발생했음을 알 수 있다.
 
-파일의 크기가 상당히 큰 경우, 아무리 SSD가 빠르다고 해도 ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간이 소비되기 때문에  
-후반으로 가면 파일이 다 읽혀지기를 기다리기에 Computing 작업간의 Gap이 생기게 된다. 파일 크기가 크면 클수록 이 Gap이 더 커지게 된다.
+파일의 크기가 상당히 큰 경우,  
+아무리 SSD가 빠르다고 해도 ReadFile Call 을 하는 것보다 파일을 읽는 데에 훨씬 많은 시간이 소비되기 때문에  
+후반으로 가면 파일이 다 읽혀지기를 기다리기에 Computing 작업간의 Gap이 생기게 된다.  
+파일 크기가 크면 클수록 이 Gap이 더 커지게 된다.
 
 <img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/0456facc-b334-415d-a2d7-9a144d0f65de" height="350px" />
 
