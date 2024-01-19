@@ -509,7 +509,8 @@ Total file size: 3.44GiB (100만개)
 ```
 [READFILE]
 8/8 - 51360ms
-16/16 - 
+12/12 - 39747ms
+16/16 - 35883ms
 ```
 
 ```
@@ -542,11 +543,12 @@ Total file size: 3.44GiB (100만개)
 ## CPU Usage
 
 ```
-READFILE 8/8 - 63% ~ 66% (18)
-READFILE 16/16 - 96% ~ 99% (24)
-MMAP 4 - 29% ~ 31% (8)
-MMAP 8 - 50% ~ 51% (18)
-MMAP 16 - 77% ~ 79% (20)
-MMAP 24 - 90% ~ 91% (24)
-MMAP 32 - 97% ~ 99% (24)
+READFILE 8/8 - 66%
+READFILE 12/12 - 86%
+READFILE 16/16 - 99%
+MMAP 4 - 31%
+MMAP 8 - 51%
+MMAP 16 - 79%
+MMAP 24 - 91%
+MMAP 32 - 99%
 ```
