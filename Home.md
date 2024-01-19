@@ -290,10 +290,6 @@ CPU 사용률 또한 그냥 24쓰레드로 진행했을 때보다 더 좋은 결
 
 이는 파일 구조, 사이즈, Compute Time 에 따라서 다른 결과를 보여줄 것이다.
 
-## System Call on Compute
-
-,,,
-
 ## Memory Mapped File
 
 Memory Mapped File은 Read 시간이 따로 존재하는 것이 아닌 해당 페이지에 접근할 시에 Page Fault가 발생하여 로드된다.  
