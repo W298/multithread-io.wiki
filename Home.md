@@ -487,8 +487,8 @@ MMAP (64쓰레드) - 29079ms (29초)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/145912f6-0cb6-4af2-b8e9-cd97468c2e1b)  
 *<MMAP 16쓰레드 - 36059ms>*
 
-Memory Mapped File로 테스트한 결과는 위와 같이 균일한 Task time들을 가졌다.
-모든 테스트가 ReadFile의 Optimal 조합인 12/12쓰레드로 테스트한 결과보다 더 좋은 결과를 보였다.
+Memory Mapped File로 테스트한 결과는 위와 같이 균일한 Task time들을 가졌다.  
+ReadFile의 Optimal 조합인 12/12쓰레드로 테스트한 결과보다 더 좋은 결과를 보였다.
 
 쓰레드 개수를 더 늘려 보았더니, 시간을 더 단축할 수 있었다.
 
