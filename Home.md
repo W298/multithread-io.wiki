@@ -463,7 +463,7 @@ READFILE (12/12쓰레드) - 39592ms (39초)
 ```
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/c463e139-cd93-4a18-9644-09096af18570)
-*<READFILE 16쓰레드>*
+*<READFILE 16쓰레드 - 1602226ms>*
 
 READFILE 16쓰레드일 때는 총 `1602초`가 걸렸다.  
 이전에 테스트한 것과 같이, ReadFile Call이 커널 병목으로 인해 매우 느려지면서 매우 느리게 실행된 결과이다.
@@ -485,7 +485,7 @@ MMAP (64쓰레드) - 29079ms (29초)
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/899029c7-b596-4e65-abfb-eff569eed6e8)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/145912f6-0cb6-4af2-b8e9-cd97468c2e1b)  
-*<MMAP 16쓰레드>*
+*<MMAP 16쓰레드 - 36059ms>*
 
 Memory Mapped File로 테스트한 결과는 위와 같이 균일한 Task time들을 가졌다.
 모든 테스트가 ReadFile의 Optimal 조합인 12/12쓰레드로 테스트한 결과보다 더 좋은 결과를 보였다.
