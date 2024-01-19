@@ -370,12 +370,18 @@ Overlapped IO와는 달리 MMAP은 처리 도중 page fault가 발생하기 때�
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/10d7dcdf-6f3a-4ece-99bc-dbbcac321015)  
 *<24쓰레드 - MMAP (9455.10ms)>*
+
+```
 9464.34ms 32
 9460.73ms 16
 9512.90ms 8
+```
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/3c2d4253-433d-4201-9a7e-a2f67729f5fe)  
 *<24쓰레드 - Read (9383.28ms)>*
+
+```
 9380.02ms 16
 9377.42ms 8
 9378.26ms 4
+```
