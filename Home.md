@@ -446,7 +446,9 @@ Page의 크기 (16KiB) 만큼 잘려서 page fault가 발생하게 된다.
 
 위와 같이 Gap을 매울 수 있기 때문에, MMAP을 사용한 처리는 멀티쓰레드가 유리하다.
 
-### Massive File Count
+## Massive File Count
+
+### 16 vs 12/12
 
 위 결과들을 종합해 보면,
 
