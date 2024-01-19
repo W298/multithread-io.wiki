@@ -459,7 +459,7 @@ Total file size: 3.9GiB (100만개)
 ```
 READFILE (16쓰레드) - 1602226ms (1602초)
 READFILE (8/8쓰레드) - 77443ms (77초)
-* READFILE (12/12쓰레드) - 39592ms (39초)
+READFILE (12/12쓰레드) - 39592ms (39초)
 ```
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/c463e139-cd93-4a18-9644-09096af18570)
@@ -468,24 +468,16 @@ READFILE (8/8쓰레드) - 77443ms (77초)
 READFILE 16쓰레드일 때는 총 `1602초`가 걸렸다.  
 이전에 테스트한 것과 같이, ReadFile Call이 커널 병목으로 인해 매우 느려지면서 매우 느리게 실행된 결과이다.
 
-그래서 각 쓰레드별로 Role을 부여하여 ReadFile이 한번에 많이 호출되지 않게 바꿔 테스트해 보았더니, `39초`로 대폭 줄었다.
-
 특히나 파일 개수가 많아지면서 차이가 굉장히 벌어지는 것을 확인할 수 있다.
 
 ### ReadFile vs Memory Mapped File
 
 ```
-READFILE (16쓰레드) - 1602226ms (1602초)
-* READFILE (12/12쓰레드) - 39592ms (39초)
+READFILE (8/8쓰레드) - 77443ms (77초)
+READFILE (12/12쓰레드) - 39592ms (39초)
 MMAP (16쓰레드) - 36059ms (36초)
-* MMAP (24쓰레드) - 31281ms (31초)
+MMAP (24쓰레드) - 31281ms (31초)
 ```
-
-위 결과들을 종합해 보면,
-
-파일의 사이즈가 page size보다 작거나 같고, (page size보다 크면 Gap이 생기기 때문)  
-파일의 개수가 매우 많을수록 (ReadFile Call을 보낼 필요가 없고, 그러므로 병목도 생기지 않음)  
-MMAP이 유리할 것을 예상할 수 있다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/899029c7-b596-4e65-abfb-eff569eed6e8)
 *<MMAP 16쓰레드>*
@@ -496,3 +488,11 @@ Memory Mapped File로 테스트한 결과는 위와 같이 균일한 Task time�
 결과는 36초로, ReadFile의 최적 조합으로 테스트한 결과보다 더 좋은 결과를 보였다.
 
 쓰레드 개수를 24쓰레드로 더 늘려 보았더니, 시간을 더 단축할 수 있었다.
+
+
+
+위 결과들을 종합해 보면,
+
+파일의 사이즈가 page size보다 작거나 같고, (page size보다 크면 Gap이 생기기 때문)  
+파일의 개수가 매우 많을수록 (ReadFile Call을 보낼 필요가 없고, 그러므로 병목도 생기지 않음)  
+MMAP이 유리할 것을 예상할 수 있다.
