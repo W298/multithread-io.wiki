@@ -470,7 +470,7 @@ MMAP (24쓰레드) - 31281ms (31초)
 
 READFILE 16쓰레드일 때는 위와 같이 ReadFile Call이 매우 느려지면서 매우 느리게 실행되는 문제가 생겨 1602초가 걸렸다.
 
-그래서 각 쓰레드별로 Role을 부여하여 ReadFile이 한번에 너무 많이 호출되지 않게 바꿔 테스트해 보았더니, 39초로 대폭 줄었다.
+그래서 각 쓰레드별로 Role을 부여하여 ReadFile이 한번에 많이 호출되지 않게 바꿔 테스트해 보았더니, 39초로 대폭 줄었다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/899029c7-b596-4e65-abfb-eff569eed6e8)
 *<MMAP 16쓰레드>*
