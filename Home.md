@@ -458,6 +458,9 @@ File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.3906
 Total file size: 3.9GiB (100만개)
 ```
 
+```
 READFILE (16쓰레드) - 1602226ms (1602초)
+READFILE (12/12쓰레드) - 39592ms (39초)
 MMAP (16쓰레드) - 36059ms (36초)
-MMAP (24쓰레드)
+MMAP (24쓰레드) - 31281ms (31초)
+```
