@@ -541,4 +541,8 @@ Total file size: 3.44GiB (100만개)
 ## CPU Usage
 
 READFILE 12/12 - 60%
-MMAP 24 - 69% ~ 70%
+MMAP 4 - 29% ~ 31% (8)
+MMAP 8 - 50% ~ 51% (18)
+MMAP 16 - 77% ~ 79% (20)
+MMAP 24 - 90% ~ 91% (24)
+MMAP 32 - 97% ~ 99% (24)
