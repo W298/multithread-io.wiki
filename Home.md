@@ -240,7 +240,7 @@ Total file size: 33.332114 MiB (1만개)
 
 따라서, 디스크가 파일을 Read 하는 데 걸리는 시간에 따라서 쓰레드 개수, ReadFile Call 타이밍을 정하는 것이 Optimal 하다.
 
-## Thread Role (Small File Size)
+## Thread Role
 
 ```
 File distribution: EXP
