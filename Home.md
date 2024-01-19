@@ -325,7 +325,7 @@ MMAP 으로 테스트해 보았는데, 24쓰레드에서 가장 좋은 값을 �
 
 그 이유를 알아보기 위해 4KiB 1만개를 가지고 테스트해 보았다.
 
-#### 1. ReadFile Call을 할 필요가 없다. 기존 방식 중 Optimal 한 비율로 작업했을 때에도 크면 1.6ms 까지 나오기도 했다. 이 수치를 절약할 수 있다.
+**1. ReadFile Call을 할 필요가 없다. 기존 방식 중 Optimal 한 비율로 작업했을 때에도 크면 1.6ms 까지 나오기도 했다. 이 수치를 절약할 수 있다.**
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/661ae125-6551-43fd-a8fb-366b8956dfd8)
 
@@ -335,7 +335,7 @@ MMAP 으로 테스트해 보았는데, 24쓰레드에서 가장 좋은 값을 �
 
 MMAP을 사용하면 0.725ms 정도로 비슷하거나 조금 더 빠르다. 작업 간 전환이 없기 때문에 더욱 유리하다.
 
-#### 2. Page fault 처리가 상당히 빠르다.
+**2. Page fault 처리가 상당히 빠르다.**
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/6088df3f-51c6-4ca9-bb39-04fb0b422133)
 
@@ -345,7 +345,7 @@ Read Latency는 4KiB 기준으로 0.1ms 전후로 나온다.
 
 Page Fault는 0.02ms ~ 0.09ms 정도로 대개 Read latency 보다 빠르다.
 
-#### 3. 매커니즘이 간단하다.
+**3. 매커니즘이 간단하다.**
 
 한 번의 Task로 처리가 가능하기 때문에, 따로 Task 간의 Sync를 맞출 필요가 없다. 결과적으로 락을 덜 사용할 수 있다.  
 
