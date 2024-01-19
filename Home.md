@@ -174,7 +174,7 @@ Computing 을 막 시작하는 때에는 초반에 쓰레드들이 보내두었�
 이는 디스크의 읽기 속도 한계 때문에 발생하는 문제로, 해결은 사실상 불가능하다.  
 하지만 큰 파일의 부분만으로도 Computing 이 가능할 경우, 큰 파일을 작게 나누어 처리하면 Computing 시작 시간을 단축시킬 수는 있다.
 
-### Small File Size (SSD)
+### Small File Size
 
 ```
 File distribution: EXP
