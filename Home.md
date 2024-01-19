@@ -413,12 +413,12 @@ Page의 크기 (16KiB) 만큼 잘려서 page fault가 발생하게 된다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/f6e183f6-0760-48f6-b6ba-db74fa6fb166)
 
-또한 Gap이 작업이 진행되면서 점점 커지기 때문에 512MiB의 경우 Gap 하나가 최대 0.7ms가 된다.
-
+또한 Gap이 작업이 진행되면서 점점 커지기 때문에 512MiB의 경우 Gap 하나가 최대 0.7ms가 된다.  
 즉, 싱글쓰레드로 작업할 경우 page size 와 같은 크기의 파일을 Memory Mapped File로 가져올 때가 Optimal하다.
 
 멀티쓰레드로 작업할 경우 이러한 고민을 좀 덜 수 있는데,
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9dc80a2-ba51-4187-abe8-ef78b404e29c)
+*<2쓰레드 - 512MiB>*
 
 위와 같이 Gap을 매울 수 있기 때문에, MMAP을 사용한 처리는 멀티쓰레드가 유리하다.
