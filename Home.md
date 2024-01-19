@@ -475,21 +475,24 @@ READFILE 16쓰레드일 때는 총 `1602초`가 걸렸다.
 ```
 READFILE (8/8쓰레드) - 77443ms (77초)
 READFILE (12/12쓰레드) - 39592ms (39초)
+MMAP (8쓰레드) - 49619ms (49초)
 MMAP (16쓰레드) - 36059ms (36초)
 MMAP (24쓰레드) - 31281ms (31초)
 MMAP (32쓰레드) - 29456ms (29초)
+MMAP (48쓰레드) - 27975ms (27초)
+MMAP (64쓰레드) - 29079ms (29초)
 ```
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/899029c7-b596-4e65-abfb-eff569eed6e8)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/145912f6-0cb6-4af2-b8e9-cd97468c2e1b)  
 *<MMAP 16쓰레드>*
 
-Memory Mapped File로 테스트한 결과는 위와 같이 균일한 Task time들을 가졌다.  
-결과는 36초로, ReadFile의 Optimal 조합인 12/12쓰레드로 테스트한 결과보다 더 좋은 결과를 보였다.
+Memory Mapped File로 테스트한 결과는 위와 같이 균일한 Task time들을 가졌다.
+모든 테스트가 ReadFile의 Optimal 조합인 12/12쓰레드로 테스트한 결과보다 더 좋은 결과를 보였다.
 
 쓰레드 개수를 더 늘려 보았더니, 시간을 더 단축할 수 있었다.
 
 이러한 결과가 나온 이유는,
 
-파일의 사이즈가 page size보다 작거나 같기 때문에 page fault 간의 Gap이 없고,
-파일의 개수가 매우 많아도 ReadFile Call을 보낼 필요가 없으므로 병목도 생기지 않아 MMAP이 유리하다.
+1. 파일의 사이즈가 page size보다 작거나 같기 때문에 page fault 간의 Gap이 없고,
+2. 파일의 개수가 매우 많아도 ReadFile Call을 보낼 필요가 없으므로 병목도 생기지 않아 MMAP이 유리한 결과를 보여주는 것으로 해석할 수 있다.
