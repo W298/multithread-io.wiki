@@ -477,17 +477,18 @@ READFILE (8/8쓰레드) - 77443ms (77초)
 READFILE (12/12쓰레드) - 39592ms (39초)
 MMAP (16쓰레드) - 36059ms (36초)
 MMAP (24쓰레드) - 31281ms (31초)
+MMAP (32쓰레드) - 29456ms (29초)
+
 ```
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/899029c7-b596-4e65-abfb-eff569eed6e8)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/145912f6-0cb6-4af2-b8e9-cd97468c2e1b)  
 *<MMAP 16쓰레드>*
-
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/145912f6-0cb6-4af2-b8e9-cd97468c2e1b)
 
 Memory Mapped File로 테스트한 결과는 위와 같이 균일한 Task time들을 가졌다.  
 결과는 36초로, ReadFile의 최적 조합으로 테스트한 결과보다 더 좋은 결과를 보였다.
 
-쓰레드 개수를 24쓰레드로 더 늘려 보았더니, 시간을 더 단축할 수 있었다.
+쓰레드 개수를 더 늘려 보았더니, 시간을 더 단축할 수 있었다.
 
 
 
