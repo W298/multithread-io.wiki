@@ -362,7 +362,7 @@ File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.3906
 Total file size: 4999.639139 MiB (1만개)
 ```
 
-큰 파일의 경우 기존 방법으로 진행 시, CPU가 노는 문제가 발생했었다. 하지만 Compute 작업이 밀린 것은 아니다.
+큰 파일의 경우 기존 방법으로 진행 시, CPU가 노는 문제가 발생했었다. 하지만 Compute 작업이 밀린 것은 아니다.  
 MMAP으로 이를 테스트해 보았는데, 파일 사이즈가 커지니 page fault를 처리하느라 다음 작업을 처리하는 것이 늦어지는 현상이 발생하였다.
 
 Overlapped IO와는 달리 MMAP은 처리 도중 page fault가 발생하기 때문에 동기적으로 작동하는 것과 같다.  
