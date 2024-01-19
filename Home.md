@@ -460,9 +460,9 @@ Total file size: 3.9GiB (100만개)
 
 ```
 READFILE (16쓰레드) - 1602226ms (1602초)
-READFILE (12/12쓰레드) - 39592ms (39초)
+* READFILE (12/12쓰레드) - 39592ms (39초)
 MMAP (16쓰레드) - 36059ms (36초)
-MMAP (24쓰레드) - 31281ms (31초)
+* MMAP (24쓰레드) - 31281ms (31초)
 ```
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/c463e139-cd93-4a18-9644-09096af18570)
