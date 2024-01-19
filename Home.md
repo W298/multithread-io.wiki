@@ -62,7 +62,8 @@ Total file size: 3.9GiB (100만개)
 | 1KiB   | 0.1 | 0.05 |
 | 512B   | 0.1 | 0.04 |
 
-파일 크기가 커질수록 ReadFile에 소요되는 시간이 지수함수적으로 증가한다. CreateFile의 경우 파일 크기에 연관되어 있지 않다.
+파일 크기가 커질수록 ReadFile에 소요되는 시간이 지수함수적으로 증가한다.  
+CreateFile의 경우 파일 크기에 연관되어 있지 않다.
 
 ### File Count
 
@@ -97,7 +98,7 @@ Total file size: 3.9GiB (100만개)
 위는 이전과 동일한 테스트인데, 초반에 ReadFile Call이 커지기 이전의 모습이다.  
 싱글쓰레드로 ReadFile Call을 했을 시에는 `0.1ms`가 걸렸으나, 멀티쓰레드로 Call 했을 시에는 위와 비슷한 이유로 `0.1ms -> 0.7ms`가 걸렸다.
 
-즉, ReadFile Call 보다는 아니지만, CreateFile Call 또한 단일 시간 당 처리할 수 있는 양의 한계가 있다고 볼 수 있다.
+즉, **ReadFile Call 보다는 아니지만**, CreateFile Call 또한 단일 시간 당 처리할 수 있는 양의 한계가 있다고 볼 수 있다.
 
 ## Read Call Task -> Compute Task
 
