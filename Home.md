@@ -496,3 +496,10 @@ ReadFile의 Optimal 조합인 12/12쓰레드로 테스트한 결과보다 더 �
 
 1. 파일의 사이즈가 page size보다 작거나 같기 때문에 page fault 간의 Gap이 없고,
 2. 파일의 개수가 매우 많아도 ReadFile Call을 보낼 필요가 없으므로 병목도 생기지 않아 MMAP이 유리한 결과를 보여주는 것으로 해석할 수 있다.
+
+## Summary
+
+### File Size
+
+1. 파일 사이즈가 page size 보다 작은 경우, MMAP을 사용하는 것이 Optimal 하다. 특히 파일 개수가 많을 때 차이가 더욱 벌어진다.  
+2. 
