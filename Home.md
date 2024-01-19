@@ -523,7 +523,7 @@ Total file size: 3.44GiB (100만개)
 
 ## Summary
 
-![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/a377011f-574a-42c5-9b89-2ac3b7b9ca08)
+![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/259ed900-a018-4707-96b5-ff2a6879622f)
 
 ### File Size
 
