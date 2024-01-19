@@ -448,14 +448,6 @@ Page의 크기 (16KiB) 만큼 잘려서 page fault가 발생하게 된다.
 
 ## Massive File Count
 
-### 16 vs 12/12
-
-위 결과들을 종합해 보면,
-
-파일의 사이즈가 page size보다 작거나 같고, (page size보다 크면 Gap이 생기기 때문)  
-파일의 개수가 매우 많을수록 (ReadFile Call을 보낼 필요가 없고, 그러므로 병목도 생기지 않음)  
-MMAP이 유리할 것을 예상할 수 있다.
-
 ```
 File distribution: IDENTICAL
 File size: 4 KiB
@@ -463,11 +455,11 @@ File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.3906
 Total file size: 3.9GiB (100만개)
 ```
 
+### ReadFile vs ReadFile
+
 ```
 READFILE (16쓰레드) - 1602226ms (1602초)
 * READFILE (12/12쓰레드) - 39592ms (39초)
-MMAP (16쓰레드) - 36059ms (36초)
-* MMAP (24쓰레드) - 31281ms (31초)
 ```
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/c463e139-cd93-4a18-9644-09096af18570)
@@ -476,6 +468,21 @@ MMAP (16쓰레드) - 36059ms (36초)
 READFILE 16쓰레드일 때는 위와 같이 ReadFile Call이 매우 느려지면서 매우 느리게 실행되는 문제가 생겨 1602초가 걸렸다.
 
 그래서 각 쓰레드별로 Role을 부여하여 ReadFile이 한번에 많이 호출되지 않게 바꿔 테스트해 보았더니, 39초로 대폭 줄었다.
+
+### ReadFile vs Memory Mapped File
+
+```
+READFILE (16쓰레드) - 1602226ms (1602초)
+* READFILE (12/12쓰레드) - 39592ms (39초)
+MMAP (16쓰레드) - 36059ms (36초)
+* MMAP (24쓰레드) - 31281ms (31초)
+```
+
+위 결과들을 종합해 보면,
+
+파일의 사이즈가 page size보다 작거나 같고, (page size보다 크면 Gap이 생기기 때문)  
+파일의 개수가 매우 많을수록 (ReadFile Call을 보낼 필요가 없고, 그러므로 병목도 생기지 않음)  
+MMAP이 유리할 것을 예상할 수 있다.
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/899029c7-b596-4e65-abfb-eff569eed6e8)
 *<MMAP 16쓰레드>*
