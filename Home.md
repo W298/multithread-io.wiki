@@ -475,6 +475,8 @@ READFILE 16쓰레드일 때는 위와 같이 ReadFile Call이 매우 느려지�
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/899029c7-b596-4e65-abfb-eff569eed6e8)
 *<MMAP 16쓰레드>*
 
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/145912f6-0cb6-4af2-b8e9-cd97468c2e1b)
+
 Memory Mapped File로 테스트한 결과는 위와 같이 균일한 Task time들을 가졌다.  
 결과는 36초로, ReadFile의 최적 조합으로 테스트한 결과보다 더 좋은 결과를 보였다.
 
