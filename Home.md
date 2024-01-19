@@ -180,7 +180,7 @@ Computing 을 막 시작하는 때에는 초반에 쓰레드들이 보내두었�
 File distribution: EXP
 File size: 1024 ~ 1048576, Mean(4096), Variance(1048576)
 File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.390625 ms)
-Total file size: 33.332114 MiB
+Total file size: 33.332114 MiB (1만개)
 ```
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/1d083ff2-fa73-4f04-9b58-45585e5c0d78)
@@ -238,7 +238,7 @@ Total file size: 33.332114 MiB
 File distribution: EXP
 File size: 1024 ~ 1048576, Mean(4096), Variance(1048576)
 File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.390625 ms)
-Total file size: 33.332114 MiB
+Total file size: 33.332114 MiB (1만개)
 ```
 
 결국 Read Call Task를 빠르게 처리하는 데에는 한계에 부딪혔다. 그러면 결국 남은 것은 Compute Time 이다.  
@@ -310,7 +310,7 @@ Memory Mapped File은 Read 시간이 따로 존재하는 것이 아닌 해당 �
 File distribution: EXP
 File size: 1024 ~ 1048576, Mean(4096), Variance(1048576)
 File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.390625 ms)
-Total file size: 33.332114 MiB
+Total file size: 33.332114 MiB (1만개)
 ```
 
 ```
@@ -439,5 +439,13 @@ Page의 크기 (16KiB) 만큼 잘려서 page fault가 발생하게 된다.
 위 결과들을 종합해 보면,
 
 파일의 사이즈가 page size보다 작거나 같고, (page size보다 크면 Gap이 생기기 때문)  
-파일의 개수가 매우 많을수록 (ReadFile Call을 보낼 필요가 없고, 그러므로 병목도 생기지 않음)  
+파일의 개수가 *매우* 많을수록 (ReadFile Call을 보낼 필요가 없고, 그러므로 병목도 생기지 않음)  
 MMAP이 *매우* 유리할 것을 예상할 수 있다.
+
+```
+File distribution: IDENTICAL
+File size: 4 KiB
+File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.390625 ms)
+Total file size: 3.9GiB (100만개)
+```
+
