@@ -515,3 +515,8 @@ ReadFile의 Optimal 조합인 12/12쓰레드로 테스트한 결과보다 더 �
 
 - 파일 사이즈가 page size 보다 작고, 개수가 매우 많은 경우 Memory Mapped File을 사용하고, 가능한 한 많은 쓰레드를 할당해 주는 것이 유리하다.
 - ReadFile Call을 한번에 많이 몰아서 보내는 것보다, 전체 실행시간에 분포되도록 해야 한다.
+
+## CPU Usage
+
+READFILE 12/12 - 60%
+MMAP 24 - 69% ~ 70%
