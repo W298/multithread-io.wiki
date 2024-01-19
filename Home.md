@@ -1,6 +1,6 @@
 ## Overlapped IO Performance
 
-![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/5c8f821c-e106-48bb-a424-566540e52068)
+![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/1fd5cd9b-ee4b-457d-9105-008b32dcf031)
 
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/a9ee8f7e-e575-4fab-9515-835175dcfed4)
 <img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43" width="500px" />  
@@ -107,7 +107,7 @@ CreateFile의 경우 파일 크기에 연관되어 있지 않다.
 ReadFile Call 이 디스크가 읽는 속도보다 빠른 간격으로 들어와 디스크가 놀지 않게끔 빠르게 보내주어야 한다.  
 항상 디스크 큐가 채워져 있고, 디스크가 지체없이 바로 다음 작업을 가져갈 수 있어야 한다.
 
-<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/88071502-2b2f-455d-8d6d-9f0c750ce2d8" width="450px" />
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/cc287187-0480-4eed-a936-4e50d6e3d743" width="500px" />
 
 SSD 의 경우 워낙 읽는 속도가 빠르고, 병렬로 처리가 가능하기 때문에  
 ReadFile Call을 상당히 빠르게 보내주어야 Full-Load 를 기대할 수 있다.
@@ -138,7 +138,7 @@ Total file size: 4999.639139 MiB (1만개)
 
 파일 크기가 크면 클수록 이 Gap이 더 커지게 된다.
 
-<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/0456facc-b334-415d-a2d7-9a144d0f65de" height="350px" />
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/c9f62184-d08c-430c-842c-ac2e26d8d4a2" height="400px" />
 
 ReadFile Call은 빠르게 보내졌으나, 결국 디스크가 파일을 읽는 속도는 이전에 테스트해 본 것처럼 순차적으로 읽었을 때와 비슷하다.  
 
