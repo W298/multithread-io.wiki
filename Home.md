@@ -464,9 +464,12 @@ READFILE (16쓰레드) - 1602226ms (1602초)
 ![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/c463e139-cd93-4a18-9644-09096af18570)
 *<READFILE 16쓰레드>*
 
-READFILE 16쓰레드일 때는 위와 같이 ReadFile Call이 매우 느려지면서 매우 느리게 실행되는 문제가 생겨 1602초가 걸렸다.
+READFILE 16쓰레드일 때는 총 `1602초`가 걸렸다.  
+이전에 테스트한 것과 같이, ReadFile Call이 커널 병목으로 인해 매우 느려지면서 매우 느리게 실행된 결과이다.
 
-그래서 각 쓰레드별로 Role을 부여하여 ReadFile이 한번에 많이 호출되지 않게 바꿔 테스트해 보았더니, 39초로 대폭 줄었다.
+그래서 각 쓰레드별로 Role을 부여하여 ReadFile이 한번에 많이 호출되지 않게 바꿔 테스트해 보았더니, `39초`로 대폭 줄었다.
+
+특히나 파일 개수가 많아지면서 차이가 굉장히 벌어지는 것을 확인할 수 있다.
 
 ### ReadFile vs Memory Mapped File
 
