@@ -361,9 +361,10 @@ File compute time: 0.048828 ms ~ 4.882812 ms, Mean(0.390625 ms), Variance(0.3906
 Total file size: 4999.639139 MiB (1만개)
 ```
 
-큰 파일의 경우 기존 방법으로 진행 시, CPU가 노는 문제가 발생했었다. 하지만 Compute 작업이 *밀린 것*은 아니다.  
+큰 파일의 경우 기존 방법으로 진행 시, CPU가 노는 문제가 발생했었다. 하지만 Compute 작업이 *밀린 것*은 아니다.
+
 MMAP으로 이를 테스트해 보았는데, 파일 사이즈가 커지니 page fault를 처리하느라 다음 작업을 처리하는 것이 늦어지는 현상이 발생하였다.
-쓰레드를 늘려도 결국 page fault를 처리하는 속도에는 한계가 있어 별 도움이 되지 않는다.  
+쓰레드를 늘려도 결국 page fault를 처리하는 속도에는 한계가 있어 별 도움이 되지 않는다.
 
 Overlapped IO와는 달리 MMAP은 처리 도중 page fault가 발생하기 때문에 동기적으로 작동하는 것과 같다.  
 그래서 오히려 MMAP으로 처리하는 것이 느린 결과를 보였다.
@@ -388,17 +389,14 @@ Overlapped IO와는 달리 MMAP은 처리 도중 page fault가 발생하기 때�
 
 ### Page fault and File Size
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/69be71f6-5d54-44e0-acd5-28c774c5f854)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/69be71f6-5d54-44e0-acd5-28c774c5f854)  
+*<싱글쓰레드 - 512MiB>*
 
-512MiB
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/56df4dde-570e-46c6-a614-7794c805690c)  
+*<싱글쓰레드 - 32MiB>*
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/56df4dde-570e-46c6-a614-7794c805690c)
-
-32MiB
-
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/0225ddea-7d03-4924-a8df-31d5825d2e6c)
-
-256KiB / 64KiB / 16KiB / 4KiB
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/0225ddea-7d03-4924-a8df-31d5825d2e6c)  
+*<싱글쓰레드 - 256KiB, 64KiB, 16KiB, 4KiB>*
 
 Page의 크기 (16KiB) 만큼 잘려서 page fault가 발생하게 된다.  
 중간 중간 잘리는 것이 생각보다 커 보이지 않을 수 있으나, %로 계산을 해보면...
@@ -417,4 +415,10 @@ Page의 크기 (16KiB) 만큼 잘려서 page fault가 발생하게 된다.
 
 또한 Gap이 작업이 진행되면서 점점 커지기 때문에 512MiB의 경우 Gap 하나가 최대 0.7ms가 된다.
 
-즉, page size 와 같은 크기의 파일을 Memory Mapped File로 가져올 때가 Optimal이다.
+즉, 싱글쓰레드로 작업할 경우 page size 와 같은 크기의 파일을 Memory Mapped File로 가져올 때가 Optimal하다.
+
+멀티쓰레드로 작업할 경우 이러한 고민을 좀 덜 수 있는데,
+
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/e9dc80a2-ba51-4187-abe8-ef78b404e29c)
+
+위와 같이 Gap을 매울 수 있기 때문에, MMAP을 사용한 처리는 멀티쓰레드가 유리하다.
