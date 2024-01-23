@@ -1,3 +1,21 @@
+## Simulation Type
+
+### `SIM_MANUAL_TASK_THREAD`
+
+- 직접 어떤 쓰레드에게 어떤 파일에 대한 어떤 작업을 줄 지를 직접 지정해야 함.
+
+### `SIM_ROLE_SPECIFIED_THREAD`
+
+- 각 쓰레드에게 역할을 지정해 주면, Task Queue (ReadCall 요청 Queue), Waiting Queue (Compute 요청 Queue) 에서 알아서 Dequeue 하여 진행함.
+
+### `SIM_SYNC_THREAD`
+
+- 위와 동일하나, 동기적으로 읽음. Task Queue 만 필요로 함.
+
+### `SIM_MMAP_THREAD`
+
+- Memory Mapped 을 이용하여 파일을 읽음. Task Queue 만 필요로 함.
+
 ## Tasks
 
 > [!NOTE]
