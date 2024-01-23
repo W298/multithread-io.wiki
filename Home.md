@@ -1,38 +1,112 @@
-## Overlapped IO Performance
+## Table of contents
+1. [[Overlapped IO Performance]]
+2. [Multithread Sync vs Overlapped IO](#Multithread-Sync-vs-Overlapped-IO)
+3. [Read Call Task Overhead](#Read-Call-Task-Overhead)
+4. [Do Read Call Task as soon as possible](#Do-Read-Call-Task-as-soon-as-possible)
+5. [Role Speficied Thread](#Role-Speficied-Thread)
+6. [Memory Mapped File](#Memory-Mapped-File)
+7. [Massive File Count](#Massive-File-Count)
+8. [Summary](#Summary)
 
-![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/1fd5cd9b-ee4b-457d-9105-008b32dcf031)
+<br /><br /><br />
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/a9ee8f7e-e575-4fab-9515-835175dcfed4)
-<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/b2fb822a-8612-423e-ac61-92f57254cb43" width="500px" />  
-*<512MB 40개, 20GiB (전체 Read 38461ms)>*
+## Multithread Sync vs Overlapped IO
 
-위는 40개의 IO 요청이 겹친 예시이다.
+> [!NOTE]
+> 파일 사이즈가 클수록 동기식보다 Overlapped IO가 유리해진다.
+> Compute time 이 길수록 Overlapped IO가 유리하나, 총 쓰레드 수가 작을 경우 비슷하거나 오히려 나쁠 수 있다. 하지만 총 쓰레드 수가 늘어날수록 Overlapped IO가 유리해진다.
 
-파일들이 겹쳐서 처리되기 때문에 파일 하나만 처리하는 것보다 더 큰 Latency 를 보여준다.  
-위처럼 겹치는 파일이 점점 많아질수록 Latency가 일정 수치만큼 계속 증가하는 것을 확인할 수 있다.
+```
+File Count: 50
+File Size - Normal Dist (1MiB, 1KiB ~ 2MiB)
+Compute time - Normal Dist (0.8ms, 0.05ms ~ 2.5ms)
+```
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/c5614130-64ab-4589-afd8-bb17130d401b)
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/aff60d15-391e-47d7-ba0a-6aa26a806b9e)  
-*<512MB 40개, 20GiB (전체 Read 40364ms)>*
+**Sync**
 
-위는 40개의 IO 요청을 겹치지 않게 구성한 테스트이다.  
-겹쳐서 처리되지 않기 때문에 512MB 파일 1개만 Read 하는 데에 걸린 시간이 `961.72ms` 로 짧아졌다.
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/d016e2ce-57da-42bf-95d7-345da2e3cc7d)
+*<SYNC 4 Thread (28.33ms)>*
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/aa0e7e9b-31ba-48b1-a606-09bfa375e66a)  
-*<512MB 40개, 20GiB (전체 Read 40364ms)>*
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/36b96a66-de3b-4905-90a5-1c57aa5ead6b" width="350px" />
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/fd4c13df-6dcf-42f0-8017-36914bc6834e" width="350px" />
 
-Overlapped IO가 더 빠른 성능을 보여주나, 이는 위와 같이 Read Call Task가 `55ms` 정도 걸려 실제 디스크 작업이 끊겨 생기는 오차로, 엄밀하게 Read 속도만 고려한다면 `40364ms - 55ms * 40 = 38164ms` 로 비슷한 결과를 보인다.
+```
+Execution 55%
+Sync 6%
+IO 38%
+```
 
-Overlapped IO를 사용하여 여러 파일을 겹쳐 Read를 수행해도 결국 거의 Read 자체 성능은 동일한 성능을 가진다.  
-하지만 Overlapped IO 를 사용하면, Read Call Task의 실행시간에 영향을 받지 않고서 작업이 가능한 이점이 있다.
+동기로 읽기를 진행했을 경우, Waiting 하는 데에 38%를 사용하고 있다.
 
-하지만 읽은 파일을 Computing 하는 작업은 결국 읽기가 끝나야 가능하기 때문에  
-결론적으로 이는 Overlapped IO의 이점을 살릴 수 없다.
+**Overlapped IO**
 
-Overlapped IO 를 사용하여 여러 파일을 겹쳐 읽었을 때의 걸린 시간을 이용하여 읽기 속도를 계산해 보면,  
-`20 * 1024 MiB / 38.461s = 532 MiB/s` 로 현재 SSD 최대 속도와 근접한 모습을 보인다.
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/7797fe24-e32e-4593-9025-7f214c75b005)
+*<Overalpped IO 1 Read / 3 Compute (21.62ms)>*
+
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/555b608b-2a39-4ade-afc5-986e045cc8a9" width="350px" />
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/02abddd4-4bb9-4f12-a544-52a9489bd2e5" width="350px" />
+
+```
+Execution 79%
+Sync 18%
+IO 1%
+Preemption 2%
+```
+
+Overalpped IO를 사용하면 동기로 진행했을 때보다 Execution %가 높아진 것을 확인할 수 있다.  
+뿐만 아니라 실행 시간도 단축되었다.
+
+Overlapped IO와 동기식 읽기의 차이는
+- Compute time 이 길수록,
+- 파일 사이즈가 클수록
+
+더욱 두드러지게 나타난다. 동기식의 경우 다음 ReadFile Call을 보내기까지의 걸리는 시간에 저 두 요인이 작용하기 때문이다.
+
+실제로 평균 파일 사이즈를 10MiB 로 늘렸을 때,
+
+```
+945.63ms (Sync) vs 932.64ms (Overlapped IO)
+Delta 12.99ms
+```
+로 더 차이가 벌어진 것을 확인할 수 있다.
+
+또한 Compute time 평균을 4.88ms 로 늘렸을 때에도 측정해 보았는데,
+
+```
+131.46ms (Sync) vs 118.83ms (Overlapped IO)
+Delta 12.63ms
+```
+
+로 차이가 벌어진 것을 확인할 수 있다. 하지만 Compute time 이 상당히 커질 경우 오히려 동기로 읽는 것이 빨라지는 시점이 있는데,
+
+```
+222.35ms (Sync) vs 234.46ms (Overlapped IO)
+Delta -12.11ms
+```
+
+이러한 현상이 일어나는 이유는 ReadFile Task를 담당하는 쓰레드가 일을 마친 후 작업하고 있지 않아,  
+Compute 를 할 수 있는 쓰레드 수가 하나 줄기 때문에 이런 일이 발생하는 것이다.
+
+이는 총 쓰레드 개수가 달라지면 변화하는데,
+```
+189.62ms (5) vs 185.13ms (1/4)    -4.49ms
+159.82ms (6) vs 152.16ms (1/5)    +7.65ms
+141.92ms (7) vs 128.93ms (1/6)    +12.98ms
+133.60ms (8) vs 118.21ms (1/7)    +15.39ms
+```
+쓰레드 개수가 동일함에도 불구하고, 총 쓰레드 개수가 늘어날수록 Overlapped IO가 더욱 빨라진다.
+
+*결과적으로...*
+- 파일 사이즈가 클수록 Overlapped IO가 유리하다.
+- Compute time 이 길수록 Overlapped IO가 유리하나, 총 쓰레드 수가 작을 경우 비슷하거나 오히려 나쁠 수 있다. 하지만 총 쓰레드 수가 늘어날수록 Overlapped IO가 유리해진다.
+
+<br /><br /><br />
 
 ## Read Call Task Overhead
+
+> [!NOTE]
+> 파일 크기가 커질수록 ReadFile에 소요되는 시간이 Linear 하게 증가한다. CreateFile의 경우 파일 크기에 연관되어 있지 않다. 단순히 읽어들일 바이트 수에 영향을 받는 것으로, 디스크 읽기 속도와는 무관하다.  
+> ReadFile, CreateFile 을 커널이 처리하는 속도보다 훨씬 빠르게 Call 할 경우, 병목이 생겨 Waiting 이 걸린다.
 
 ```
 File distribution: IDENTICAL
@@ -43,9 +117,9 @@ Total file size: 3.9GiB (100만개)
 
 ### File Size
 
-![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/4c1dd9b0-2d5e-49cc-ab13-daaf33aa8f33)
+![image](https://github.com/W298/MultithreadIOSimulator/assets/25034289/073be919-6494-48dc-8b21-586ca2895e54)
 
-빨간색이 ReadFile Call, 파란색이 CreateFile Call 이다. 테스트는 싱글쓰레드에서 진행하였다.
+가로 축은 파일 크기 (512 * N Byte), 세로 축은 ReadFile 함수가 리턴되기까지 걸린 시간이다.
 
 | Size   | CF  | RF   |
 | ------ | --- | ---- |
@@ -61,8 +135,11 @@ Total file size: 3.9GiB (100만개)
 | 1KiB   | 0.1 | 0.05 |
 | 512B   | 0.1 | 0.04 |
 
-파일 크기가 커질수록 ReadFile에 소요되는 시간이 지수함수적으로 증가한다.  
+파일 크기가 커질수록 ReadFile에 소요되는 시간이 Linear 하게 증가한다.  
 CreateFile의 경우 파일 크기에 연관되어 있지 않다.
+
+SATA 기반 SSD에서 테스트했을 때와, NVMe 기반 SSD에서 테스트했을 때의 ReadFile에 걸린 시간이 동일한 것으로 보아,  
+디스크 속도와는 관련이 없다고 볼 수 있다. 읽어들일 바이트 수를 줄일 경우, 그 바이트 수만큼만 시간이 걸린다.
 
 ### File Count
 
@@ -100,7 +177,14 @@ CreateFile의 경우 파일 크기에 연관되어 있지 않다.
 
 즉, **ReadFile Call 보다는 아니지만**, CreateFile Call 또한 단일 시간 당 처리할 수 있는 양의 한계가 있다고 볼 수 있다.
 
-## Read Call Task -> Compute Task
+<br /><br /><br />
+
+## Do Read Call Task as soon as possible
+
+> [!NOTE]
+> 파일 사이즈가 충분히 큰 경우에는 쓰레드 개수가 큰 의미를 부여하지 못하기 때문에, 쓰레드 개수를 줄여 자원을 절약하는 것이 이득이다.  
+> 파일 사이즈가 충분히 작은 경우에는 쓰레드 개수를 늘려 디스크가 놀지 않고 작업하게 하여 시간을 단축시킬 수 있으나, 커널에 병목 현상이 생길 수 있으므로 이는 한계가 존재한다.  
+> 따라서, 디스크가 파일을 Read 하는 데 걸리는 시간에 따라 쓰레드 개수를 정해야 한다.
 
 디스크를 최대한으로 사용하기 위해서는 어떻게 해야 할까?
 
@@ -230,17 +314,18 @@ Total file size: 33.332114 MiB (1만개)
 
 결국 단위 시간당 2배 만큼 Read Call Task 를 보냈으나, 이에 소요되는 시간이 `1.2177ms` 로 이전보다 (`0.6461ms`) 2배가 되면서 성능 향상이 이루어지지 못한 것이다.
 
-### Summary
-
 결론적으로,
-
 파일 사이즈가 충분히 큰 경우에는 쓰레드 개수가 큰 의미를 부여하지 못하기 때문에, 오히려 쓰레드 개수를 줄여 자원을 절약하는 것이 이득이다.  
-
-파일 사이즈가 충분히 작은 경우에는 쓰레드 개수를 늘려 디스크가 놀지 않고 작업하게 하여 시간을 단축시킬 수 있으나, 커널에 병목 현상이 생길 수 있으므로 이는 한계가 존재한다.
-
+파일 사이즈가 충분히 작은 경우에는 쓰레드 개수를 늘려 디스크가 놀지 않고 작업하게 하여 시간을 단축시킬 수 있으나, 커널에 병목 현상이 생길 수 있으므로 이는 한계가 존재한다.  
 따라서, 디스크가 파일을 Read 하는 데 걸리는 시간에 따라서 쓰레드 개수, ReadFile Call 타이밍을 정하는 것이 Optimal 하다.
 
-## Thread Role
+<br /><br /><br />
+
+## Role Speficied Thread
+
+> [!NOTE]
+> Read Call Time을 최소화하면서도 Waiting 시간이 거의 없는 쓰레드 개수만큼을 Read Call Task Role로 할당하고,  
+> Compute time 과 파일 개수를 고려하여 Compute Task가 밀리지 않을 만큼의 쓰레드를 Compute Task Role로 할당하면 최적의 결과를 얻을 수 있다.
 
 ```
 File distribution: EXP
@@ -296,7 +381,13 @@ CPU 사용률 또한 그냥 24쓰레드로 진행했을 때보다 더 좋은 결
 
 이는 파일 구조, 사이즈, Compute Time 에 따라서 다른 결과를 보여줄 것이다.
 
+<br /><br /><br />
+
 ## Memory Mapped File
+
+> [!NOTE]
+> page size와 동일하거나 작은 파일 사이즈를 가지고, ReadFile, CreateFile 로 인해 커널에 병목이 생길만큼의 파일 개수를 처리해야 할 경우,
+> Memory Mapped File을 사용하는 것이 최적이다.
 
 Memory Mapped File은 Read 시간이 따로 존재하는 것이 아닌 해당 페이지에 접근할 시에 Page Fault가 발생하여 로드된다.  
 그러므로 먼저 기존 ReadFile Call과의 비교를 위해서는, Compute Task를 수정해야 한다.
@@ -445,6 +536,8 @@ Page의 크기 (16KiB) 만큼 잘려서 page fault가 발생하게 된다.
 
 위와 같이 Gap을 매울 수 있기 때문에, MMAP을 사용한 처리는 멀티쓰레드가 유리하다.
 
+<br /><br /><br />
+
 ## Massive File Count
 
 ```
@@ -522,11 +615,13 @@ Total file size: 3.44GiB (100만개)
 32쓰레드 - 28042ms
 ```
 
+<br /><br /><br />
+
 ## Summary
 
-![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/259ed900-a018-4707-96b5-ff2a6879622f)
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/259ed900-a018-4707-96b5-ff2a6879622f" width="700px" />
 
-![](https://github.com/W298/MultithreadIOSimulator/assets/25034289/19a65b02-f062-4917-b5e8-fa2b4d945f38)
+<img src="https://github.com/W298/MultithreadIOSimulator/assets/25034289/19a65b02-f062-4917-b5e8-fa2b4d945f38" width="700px" />
 
 ### File Size
 
@@ -544,16 +639,3 @@ Total file size: 3.44GiB (100만개)
 
 - 파일 사이즈가 page size 보다 작고, 개수가 매우 많은 경우 Memory Mapped File을 사용하고, 가능한 한 많은 쓰레드를 할당해 주는 것이 유리하다.
 - ReadFile Call을 한번에 많이 몰아서 보내는 것보다, 전체 실행시간에 분포되도록 해야 한다.
-
-## CPU Usage
-
-```
-READFILE 8/8 - 66%
-READFILE 12/12 - 86%
-READFILE 16/16 - 99%
-MMAP 4 - 31%
-MMAP 8 - 51%
-MMAP 16 - 79%
-MMAP 24 - 91%
-MMAP 32 - 99%
-```
