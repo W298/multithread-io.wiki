@@ -1,3 +1,4 @@
+- [[How to use]]
 - [[Code Description]]
 
 ## Table of contents
