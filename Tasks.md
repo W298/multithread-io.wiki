@@ -1,5 +1,8 @@
 ## Tasks
 
+> [!NOTE]
+> `SimType` 에 따라서 아래 Task 메서드를 수행할 수도, 또는 지정된 다른 메서드를 수행할 수도 있으나, 기본적인 매커니즘은 동일함
+
 ### ReadCall Task
 
 - `CreateFile` 로 파일 핸들 열기
