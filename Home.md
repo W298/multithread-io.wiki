@@ -1,3 +1,9 @@
+## How to use?
+In `main.cpp`,
+
+modify `FileGenerationArgs` to generate dummy files,  
+modify `TestArgument` to run simulation.
+
 - [[Code Description]]
 
 ## Table of contents
